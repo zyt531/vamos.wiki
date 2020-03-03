@@ -8,4 +8,7 @@ python
 * 整体布局
   * [类](https://github.com/zyt531/vamos/wiki/%E7%B1%BB)
 * 代码实现
-  * 
+  * [常用代码整理](https://github.com/zyt531/vamos/wiki/%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86)
+
+Linux
+* 
