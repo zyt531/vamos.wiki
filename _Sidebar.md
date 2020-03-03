@@ -11,4 +11,4 @@ python
   * [常用代码整理](https://github.com/zyt531/vamos/wiki/%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86)
 
 Linux
-* 
+* [linux日常使用](https://github.com/zyt531/vamos/wiki/linux%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8)
