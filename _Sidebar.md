@@ -12,3 +12,6 @@ python
 
 Linux
 * [linux日常使用](https://github.com/zyt531/vamos/wiki/linux%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8)
+
+数据库
+* [数据库指令](https://github.com/zyt531/vamos/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%8C%87%E4%BB%A4)
