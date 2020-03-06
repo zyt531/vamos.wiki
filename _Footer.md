@@ -1,1 +1,1 @@
-[iterator](https://github.com/zyt531/vamos/wiki/%E7%B1%BB)
+今天也要加油鸭！
