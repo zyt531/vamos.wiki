@@ -13,9 +13,30 @@ source=pd.read_csv('cutcsv.csv', encoding = 'utf-8',nrows=4) #在读取文件时
 使用参数nrows限制读取行数，如上读取列名+4行数据。
 
 # 存储文件
+## to_csv
 ```python
-source.to_csv('cut.csv',encoding='utf-8_sig') #source为dataframe格式
+source.to_csv('cut.csv',encoding='utf-8_sig',index=False) #source为dataframe格式
 ```
 * 存储后中文字符为乱码，使用`encoding='utf-8_sig'`。
-
-
+## to_excel
+```python
+df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
+```
+# 编辑Daraframe
+## 遍历
+### 获取列信息
+```python
+for i,row in df.iterrows(): #遍历行(元组)
+    try:
+        a=row['attrs']      #获取该行对应列信息
+        count=row['total_count']
+```
+### 赋值-loc&iloc
+df.loc[行号，列名]-可以为list
+```python
+        df.loc[i,'avg_count']=avg
+        df.loc[i,'attras']=str(attras)[1:-1].replace('\'','') #将attrs列内容替换为属性集合
+```
+loc，iloc，ix的区别如下：
+loc通过索引标签读取数据；iloc通过行号读取数据；
+loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的位置，从0开始计数。
