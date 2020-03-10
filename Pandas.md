@@ -40,3 +40,11 @@ df.loc[行号，列名]-可以为list
 loc，iloc，ix的区别如下：
 loc通过索引标签读取数据；iloc通过行号读取数据；
 loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的位置，从0开始计数。
+
+## 删除列&行
+### 删列
+```python
+df.drop(columns=['attrs'],axis=1,inplace=True)
+```
+axis=1时，删列。否则，删行。
+* inplace需要设置为True，才在原有df的基础上删除。否则，要用`df_new=df_old.drop()`
