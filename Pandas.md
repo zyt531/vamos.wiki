@@ -23,7 +23,9 @@ source.to_csv('cut.csv',encoding='utf-8_sig',index=False) #source为dataframe格
 df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 ```
 # 编辑Daraframe
-## 遍历
+1. ## 生成
+`df=pd.DataFrme()`
+1. ## 遍历
 ### 获取列信息
 ```python
 for i,row in df.iterrows(): #遍历行(元组)
@@ -41,10 +43,31 @@ loc，iloc，ix的区别如下：
 loc通过索引标签读取数据；iloc通过行号读取数据；
 loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的位置，从0开始计数。
 
-## 删除列&行
+1. ## 列&行
 ### 删列
 ```python
 df.drop(columns=['attrs'],axis=1,inplace=True)
 ```
 axis=1时，删列。否则，删行。
 * inplace需要设置为True，才在原有df的基础上删除。否则，要用`df_new=df_old.drop()`
+### 新增列
+`df['列名']=None`
+1. ## 分组
+```python
+grouped = df['gmt_create'].groupby([df['task_id'],df['dt']]) #按task_id,dt分组
+for i,j in grouped:
+    print(i) #值为(task_id,dt)
+    print(j) # j为该task_id,dt下所有的gmt_create记录
+    s=j.min() #选取最小的时间
+```
+```python
+group=df.groupby([df['id'],df['type']])
+for i,j in group:
+    print(i) #值为(task_id,dt)
+    print(j) # 形式为包含符合条件的（所有列的dataframe）
+    print(j['num']) #提取列数据，如果有多个，需要再加一个循环，才能用赋值获得数据
+```
+区别：
+对于上下两种groupby，针对不同的数据格式的提取：
+
+对于单个数值的提取，第一种更加方便。对于dataframe形式的提取，第二种更加方便。
