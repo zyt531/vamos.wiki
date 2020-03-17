@@ -36,8 +36,9 @@ for i,row in df.iterrows(): #遍历行(元组)
 ### 赋值-loc&iloc
 df.loc[行号，列名]-可以为list
 ```python
-        df.loc[i,'avg_count']=avg
-        df.loc[i,'attras']=str(attras)[1:-1].replace('\'','') #将attrs列内容替换为属性集合
+df.loc[i,'avg_count']=avg
+df.loc[i,'attras']=str(attras)[1:-1].replace('\'','') #将attrs列内容替换为属性集合
+df_new.loc[df_new['task_id']==i,'totaltime']=tt #为task_id=i的totaltime列，赋值tt
 ```
 loc，iloc，ix的区别如下：
 loc通过索引标签读取数据；iloc通过行号读取数据；
@@ -66,6 +67,7 @@ for i,j in group:
     print(i) #值为(task_id,dt)
     print(j) # 形式为包含符合条件的（所有列的dataframe）
     print(j['num']) #提取列数据，如果有多个，需要再加一个循环，才能用赋值获得数据
+    s=j['num'].min() #和上面的s的赋值一样
 ```
 区别：
 对于上下两种groupby，针对不同的数据格式的提取：
