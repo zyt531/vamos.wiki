@@ -16,6 +16,7 @@ generator中的yeild=return。
 ## 区别
 * c.next() 和 c.send(None) 作用是一样的。
 * 第一次调用时，请使用next()语句或是send(None)。使用send发送一个非None的值会出错，因为没有Python yield语句来接收这个值。
+* 除非 yield 左边直接跟着等号（不准确），否则必须用扩号括起来。
 
 例子：
 ```python
