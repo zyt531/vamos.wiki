@@ -41,28 +41,28 @@ print('----------------------')
 ```
 Output：
 ```python
-***
-0
+***              #循环开始
+0                #第一个next运行到yield，返回num 0并输出
 ----------------------
-receive: None
+receive: None    #从yield下一条开始执行，next不会为receive赋值
 extraNone
-***
-1
+***              #重新循环
+1                #运行到yield，返回num 1并输出
 ----------------------
-receive: None
+receive: None    #从yield下一条开始执行，next不会为receive赋值
 extraNone
-***
-2
+***              #重新循环
+2                #运行到yield，返回num 2并输出
 ----------------------
-receive: 111
+receive: 111    #将（yield num）视为整体赋值为111，receive=111
 extra111
-***
-3
+***             #重新循环
+3               #运行到yield，返回num 3并输出
 ----------------------
-receive: 222
+receive: 222    #将（yield num）视为整体赋值为222，receive=222
 extra222
-***
-4
+***             #重新循环
+4               #运行到yield，返回num 4并输出
 ```
 
 
