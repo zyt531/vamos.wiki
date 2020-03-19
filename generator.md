@@ -12,6 +12,8 @@ generator中的yeild=return。
 ## send
 ### 执行过程：
 （yield 及后面的内容）整体被视为一个表达式，send的内容会作为这个表达式的值。上一条指令return后，send为yield语句赋值后，继续执行yield下一条语句，直到重新运行完yield语句。
+### 用处
+支持协程
 
 ## 区别
 * c.next() 和 c.send(None) 作用是一样的。
