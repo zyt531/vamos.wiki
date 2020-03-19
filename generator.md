@@ -68,6 +68,30 @@ extra222
 4               #运行到yield，返回num 4并输出
 ```
 
+# yield from
+用处：用于组合多个generator。
+```python
+def odds(n):
+    for i in range(n):
+        if i % 2 == 1:
+            yield i
 
+def evens(n):
+    for i in range(n):
+        if i % 2 == 0:
+            yield i
 
+def odd_even(n):
+    yield from odds(n)
+    yield from evens(n)
+#############如果不同yield from#############
+def odd_even(n):
+    for x in odds(n):
+        yield x
+    for x in evens(n):
+        yield x
+############################################
+for x in odd_even(6):
+    print(x)
+```
 
