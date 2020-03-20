@@ -95,3 +95,23 @@ for x in odd_even(6):
     print(x)
 ```
 
+# 查看生成器状态：
+协程有四种状态，分别是：
+
+> GEN_CREATED：等待执行，即还没有进入协程
+
+> GEN_RUNNING：解释器执行（这个只有在使用多线程时才能查看到他的状态，而协程是单线程的）
+
+> GEN_SUSPENDED：在yield表达式处暂停（协程在暂停等待的时候的状态）
+
+> GEN_CLOSED：执行结束（协程执行结束了之后的状态）
+
+```python
+from inspect import getgeneratorstate
+print("生成器初始状态为:{0}".format(getgeneratorstate(g))) 
+
+------------output:------------
+
+生成器初始状态为:GEN_CREATED
+
+```
