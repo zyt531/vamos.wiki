@@ -23,3 +23,16 @@ https://help.aliyun.com/document_detail/27833.html?spm=5176.11065259.1996646101.
 4.下载txt
 sz
 
+## 大华数据库登录方式
+1. 文件夹下选择人脸库
+
+2. 选择7.58，进入，输入root，ssh，密码：YangchaoYue@19
+
+3. 进入终文件：
+```linux
+ll           #列数所有文件
+cd /home/    #进入home
+ll
+cd ./download/   #进入download
+ls               #列出显式图片
+```
