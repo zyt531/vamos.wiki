@@ -47,5 +47,12 @@ cd /home/docker/ossMd5 #程序存在这里
 vim queueTest.py #运行python文件，记得要提前修改输入文件名
 文件会存储在 home/docker/outer/下，40个进程会存储为40个txt。
 输入：cat *txt>result.txt 将所有txt合并到一起。
+# 大华下载图片
+cd /home/utils/download/
+
+vim config.properties  #更改配置
+
+java -jar downloadImg-1.0-SNAPSHOT.jar
+
 
 
