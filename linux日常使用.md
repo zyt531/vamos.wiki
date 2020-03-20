@@ -36,3 +36,13 @@ ll
 cd ./download/   #进入download
 ls               #列出显式图片
 ```
+
+# 运行python计算MD5
+
+cd /home/docker/ossMd5 #程序存在这里
+将需要读取的txt存储在这个路径下面
+vim queueTest.py #运行python文件，记得要提前修改输入文件名
+文件会存储在 home/docker/outer/下，40个进程会存储为40个txt。
+输入：cat *txt>result.txt 将所有txt合并到一起。
+
+
