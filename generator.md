@@ -69,7 +69,9 @@ extra222
 ```
 
 # yield from
-用处：用于组合多个generator。
+## 基本用处：
+用于组合多个generator。
+
 ```python
 def odds(n):
     for i in range(n):
@@ -93,6 +95,35 @@ def odd_even(n):
 ############################################
 for x in odd_even(6):
     print(x)
+```
+## [实际用处](https://blog.csdn.net/qq_27825451/article/details/85244237?depth_1-utm_source=distribute.pc_relevant.none-task&utm_source=distribute.pc_relevant.none-task)
+对 yield from 结构来说，解释器不仅会捕获 StopIteration 异常，还会把return返回的值或者是StopIteration的value 属性的值变成 yield from 表达式的值，即上面的result。
+
+对下图例子，如果不使用yeild from，i==2时，直接终止程序，不会print‘我被迫中断了’。
+```python
+def my_generator():
+    for i in range(5):
+        if i==2:
+            return '我被迫中断了'
+        else:
+            yield i
+ 
+def wrap_my_generator(generator):  #定义一个包装“生成器”的生成器，它的本质还是生成器
+    result=yield from generator    #自动触发StopIteration异常，并且将return的返回值赋值给yield from表达式的结果，即result
+    print(result)
+ 
+def main(generator):
+    for j in generator:
+        print(j)
+ 
+g=my_generator()
+wrap_g=wrap_my_generator(g)
+main(wrap_g)  #调用
+'''运行结果为：
+0
+1
+我被迫中断了
+'''
 ```
 
 # 查看生成器状态：
