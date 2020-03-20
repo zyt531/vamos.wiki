@@ -54,5 +54,7 @@ vim config.properties  #更改配置
 
 java -jar downloadImg-1.0-SNAPSHOT.jar
 
+cd date
+
 
 
