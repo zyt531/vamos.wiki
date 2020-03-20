@@ -14,7 +14,7 @@
 ### 步骤
 1. 把需要下载的数据生成一张新表（不需要加前缀且替换掉‘/’开头的）
 2. 进入shell
-cd odpscnd_public/bin/odpscmd
+cd /root/odpscmd_public/bin/odpscmd
 3.下载sql
 tunnel download -fd "," -cn "_c3" table-name fileName ;
 
