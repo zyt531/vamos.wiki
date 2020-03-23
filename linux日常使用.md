@@ -42,19 +42,21 @@ ls               #列出显式图片
 
 # 运行python计算MD5
 
-cd /home/docker/ossMd5 #程序存在这里
+`cd /home/docker/ossMd5` #程序存在这里
 
 将需要读取的txt存储在这个路径下面
 
-vim queueTest.py #提前修改输入文件名，按esc-->:wq保存退出
+`vim queueTest.py` #提前修改输入文件名，按esc-->:wq保存退出
 
-docker #运行python文件，放在镜像里运行
+`docker ps ` #运行python文件，放在镜像里运行
+
+`docker exec -it 56c bash`
 
 退出docker exit
 
 文件会存储在 home/docker/outer/下，40个进程会存储为40个txt。
 
-输入：cat *txt>result.txt 将所有txt合并到一起。
+输入：`cat *txt>result.txt` 将所有txt合并到一起。
 
 上传到数据库，新建数据表，用string，上传，tunnel upload -fd " " /home/docker/outer/result.txt black_md5;
 
