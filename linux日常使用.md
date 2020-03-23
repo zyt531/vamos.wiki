@@ -46,7 +46,9 @@ cd /home/docker/ossMd5 #程序存在这里
 
 将需要读取的txt存储在这个路径下面
 
-vim queueTest.py #运行python文件，记得要提前修改输入文件名
+vim queueTest.py #提前修改输入文件名，按esc-->:wq保存退出
+
+docker #运行python文件，放在镜像里运行
 
 文件会存储在 home/docker/outer/下，40个进程会存储为40个txt。
 
