@@ -50,6 +50,8 @@ vim queueTest.py #提前修改输入文件名，按esc-->:wq保存退出
 
 docker #运行python文件，放在镜像里运行
 
+退出docker exit
+
 文件会存储在 home/docker/outer/下，40个进程会存储为40个txt。
 
 输入：cat *txt>result.txt 将所有txt合并到一起。
