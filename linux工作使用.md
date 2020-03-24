@@ -61,11 +61,16 @@ ls               #列出显式图片
 上传到数据库，新建数据表，用string，上传，tunnel upload -fd " " /home/docker/outer/result.txt black_md5;
 
 # 大华下载图片
-cd /home/utils/download/
 
-vim config.properties  #更改配置
+从7.58进入86 `ssh s86`
 
-java -jar downloadImg-1.0-SNAPSHOT.jar
+`cd /home/utils/download/`
+
+`vim config.properties`  #更改配置
+
+分文件夹的话，用本地文件。（txt:url+name+folderpath）
+
+`java -jar downloadImg-1.0-SNAPSHOT.jar`
 
 cd date
 
