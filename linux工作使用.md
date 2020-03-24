@@ -77,6 +77,10 @@ ls               #列出显式图片
 
 `java -jar downloadImg-1.0-SNAPSHOT.jar`
 
+打包文件 `zip -r -q black_0324(压缩包名) 1585049602482(文件夹名)`
+
+上传oss `/home/utils/ossutil64 cp black.zip(压缩包名) oss://rlk-train/black/black.zip(上传地址)`
+
 cd date
 
 
