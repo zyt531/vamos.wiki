@@ -71,7 +71,7 @@ ls               #列出显式图片
 
 `cd /home/utils/download/`
 
-`vim config.properties`  #更改配置
+`vim config.properties`  #更改配置，分文件夹要使用txt，分割符是tab，就写\t，是空格就打空格
 
 分文件夹的话，用本地文件。（txt:url+name+folderpath）
 
