@@ -75,7 +75,7 @@ ls               #列出显式图片
 
 分文件夹的话，用本地文件。（txt:url+name+folderpath）
 
-`java -jar downloadImg-1.0-SNAPSHOT.jar`
+`nohup java -jar downloadImg-1.0-SNAPSHOT.jar &`
 
 打包文件 `zip -r -q black_0324(压缩包名) 1585049602482(文件夹名)`
 
