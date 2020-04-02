@@ -60,6 +60,10 @@ ls               #列出显式图片
 
 `docker exec -it 56c bash`
 
+进入docker，`cd /home/ossMd5/`
+
+运行python, `python queueTest.py`
+
 退出docker exit
 
 文件会存储在 home/docker/outer/下，40个进程会存储为40个txt。
