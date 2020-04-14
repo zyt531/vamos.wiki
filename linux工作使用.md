@@ -17,6 +17,10 @@
 ### 查看文件夹中文件数目
 `ls folder(文件夹名)|wc -l`
 
+
+### 删除带有固定字符串的一般文件
+`find ./ -type f -name "*.txt" -ok rm {} \;`
+
 ## 在Linux上下载数据大于1w的sql文件，并导出
 大华场景
 ### 步骤
@@ -34,8 +38,6 @@ https://help.aliyun.com/document_detail/27833.html?spm=5176.11065259.1996646101.
 4.下载txt
 sz
 
-5. 删除带有固定字符串的一般文件
-`find ./ -type f -name "*.txt" -ok rm {} \;`
 
 ## 大华数据库登录方式
 1. 文件夹下选择人脸库
