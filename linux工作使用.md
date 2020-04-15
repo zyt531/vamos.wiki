@@ -95,5 +95,52 @@ ls               #列出显式图片
 
 cd date
 
+### bash文件自动化下图
+```linux
+#!/bin/bash
 
+
+for i in $(cat ./info.txt);
+
+
+do
+
+
+echo "你输入的表名是: $i"
+
+cd /home/utils/download
+
+sed -i "s#odps.in.table=.*#"odps.in.table=$i#g config.properties
+
+
+echo "开始下载图片...."
+
+java -jar downloadImg-1.0-SNAPSHOT2.jar
+
+if [ $? -eq 0 ] ; then
+		
+echo "图片下载完成,正在压缩文件......"
+                
+cd /home/download/
+		
+zip -r -q $i".zip" *
+		
+echo $i".zip" 
+		
+echo "$i.zip 文件压缩完成,正在上传文件到rlk-train/gjzj/目录下..."
+		
+/home/utils/ossutil64 \cp -rf $i".zip" oss://rlk-train/gjzj/$i".zip";
+		
+echo "文件上传完成,正在清空已上传文件..."
+		
+rm -rf /home/download/*
+		
+echo "文件清空完成!"
+
+fi
+
+
+echo "----end-----"
+
+```
 
