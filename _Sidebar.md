@@ -4,6 +4,7 @@ python
 * [线程，进程&协程](https://github.com/zyt531/vamos/wiki/%E5%A4%9A%E7%BA%BF%E7%A8%8B%EF%BC%8C%E5%A4%9A%E8%BF%9B%E7%A8%8B%EF%BC%8C%E5%8D%8F%E7%A8%8B-%E5%9F%BA%E7%A1%80%E4%BA%86%E8%A7%A3)
   * [协程实现](https://github.com/zyt531/vamos/wiki/%E5%8D%8F%E7%A8%8B%E5%AE%9E%E7%8E%B0)
       * [generator](https://github.com/zyt531/vamos/wiki/generator)
+  * [多进程](https://github.com/zyt531/vamos/wiki/%E5%A4%9A%E8%BF%9B%E7%A8%8B)
 * 性能优化
   * [懒执行](https://github.com/zyt531/vamos/wiki/%E6%87%92%E6%89%A7%E8%A1%8C)
 * 整体布局
