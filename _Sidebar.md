@@ -2,17 +2,19 @@ Home
 
 python
 * [线程，进程&协程](https://github.com/zyt531/vamos/wiki/%E5%A4%9A%E7%BA%BF%E7%A8%8B%EF%BC%8C%E5%A4%9A%E8%BF%9B%E7%A8%8B%EF%BC%8C%E5%8D%8F%E7%A8%8B-%E5%9F%BA%E7%A1%80%E4%BA%86%E8%A7%A3)
-  * [协程原理&实现](https://github.com/zyt531/vamos/wiki/%E5%8D%8F%E7%A8%8B%E5%AE%9E%E7%8E%B0)
+  * [协程实现](https://github.com/zyt531/vamos/wiki/%E5%8D%8F%E7%A8%8B%E5%AE%9E%E7%8E%B0)
       * [generator](https://github.com/zyt531/vamos/wiki/generator)
 * 性能优化
   * [懒执行](https://github.com/zyt531/vamos/wiki/%E6%87%92%E6%89%A7%E8%A1%8C)
 * 整体布局
   * [类](https://github.com/zyt531/vamos/wiki/%E7%B1%BB)
-
+      * [iterator&generator](https://github.com/zyt531/vamos/wiki/iterator-&-generator)
       * [iterator](https://github.com/zyt531/vamos/wiki/iterator)
 * 代码实现
   * [常用代码整理](https://github.com/zyt531/vamos/wiki/%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86)
   * [Pandas](https://github.com/zyt531/vamos/wiki/Pandas)
+  * [numpy](https://github.com/zyt531/vamos/wiki/numpy)
+  * [各类接口](https://github.com/zyt531/vamos/wiki/%E5%90%84%E7%B1%BB%E6%8E%A5%E5%8F%A3)
 
 Linux
 * [linux工作使用](https://github.com/zyt531/vamos/wiki/linux%E5%B7%A5%E4%BD%9C%E4%BD%BF%E7%94%A8)
