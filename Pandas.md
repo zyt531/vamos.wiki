@@ -5,6 +5,8 @@
 source=pd.read_csv('cutcsv.csv', encoding = 'utf-8')
 ```
 * 出现`UnicodeDecodeError: `报错，需要添加`encoding = 'gb18030'`
+* [参数](https://blog.csdn.net/u010801439/article/details/80033341)：sep=';' 设定分隔符；header=None 不读取列名。
+
 
 **裁剪csv文件**
 ```python
@@ -84,3 +86,7 @@ for i,j in group:
 对于上下两种groupby，针对不同的数据格式的提取：
 
 对于单个数值的提取，第一种更加方便。对于dataframe形式的提取，第二种更加方便。
+
+## 各种小代码
+
+df.columns.size #计算列数
