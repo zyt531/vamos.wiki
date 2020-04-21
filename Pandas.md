@@ -66,6 +66,11 @@ axis=1时，删列。否则，删行。
 * inplace需要设置为True，才在原有df的基础上删除。否则，要用`df_new=df_old.drop()`
 ### 新增列
 `df['列名']=None`
+
+### 固定位置增列
+`df.reindex(columns=list('ABCDE'), fill_value=0)`
+* fill_value=指定值
+
 1. ## 分组
 ```python
 grouped = df['gmt_create'].groupby([df['task_id'],df['dt']]) #按task_id,dt分组
