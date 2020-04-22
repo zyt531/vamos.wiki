@@ -1,3 +1,6 @@
+### 内存总量/cpu总量
+free/top
+
 ### 退出postgres
 
 `/q`
