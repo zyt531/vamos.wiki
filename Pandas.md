@@ -68,7 +68,16 @@ axis=1时，删列。否则，删行。
 `df['列名']=None`
 
 ### 固定位置增列
-`df.reindex(columns=list('ABCDE'), fill_value=0)`
+基础命令：`df.reindex(columns=list('ABCDE'), fill_value=0)`
+
+对于没有header的列表，可以为他新增列名（列名=索引），在列名中指定位置增加新列名，并重定义列表中的列，并赋值。
+```python
+df=pd.read_csv(filepath, delimiter=';',header=None,encoding='gb18030')
+col_list=df.columns.tolist() #列名存为list
+col_list.insert(new_col_index,len(col_list)) #列名中指定位置new_col_index插入新列名len（col_list)
+df=df.reindex(columns=col_list,fill_value='20200316') #重定义列，并为新列赋值
+df.to_csv('result.csv',sep=';',header=None,index=None)
+```
 * fill_value=指定值
 
 1. ## 分组
