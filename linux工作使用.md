@@ -152,3 +152,8 @@ echo "----end-----"
 
 ```
 
+### 绿网
+服务器地址忘了，试试240
+修改config.json，对应表名，列名
+java -jar engine-1.0-SNAPSHOT.jar -j init_fjrl_1227
+合并结果，prepare.txt
