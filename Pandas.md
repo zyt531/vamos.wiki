@@ -36,9 +36,9 @@ source.to_csv('cut.csv',encoding='utf-8_sig',index=False) #source为dataframe格
 df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 ```
 # 编辑Daraframe
-1. ## 生成
+## 1. 生成
 `df=pd.DataFrme()`
-1. ## 遍历
+## 1. 遍历
 ### 获取列信息
 ```python
 for i,row in df.iterrows(): #遍历行(元组)
@@ -57,7 +57,7 @@ loc，iloc，ix的区别如下：
 loc通过索引标签读取数据；iloc通过行号读取数据；
 loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的位置，从0开始计数。
 
-1. ## 列&行
+## 1. 列&行
 ### 删列
 ```python
 df.drop(columns=['attrs'],axis=1,inplace=True)
@@ -80,7 +80,7 @@ df.to_csv('result.csv',sep=';',header=None,index=None)
 ```
 * fill_value=指定值
 
-1. ## 分组
+## 1. 分组
 ```python
 grouped = df['gmt_create'].groupby([df['task_id'],df['dt']]) #按task_id,dt分组
 for i,j in grouped:
@@ -101,6 +101,12 @@ for i,j in group:
 
 对于单个数值的提取，第一种更加方便。对于dataframe形式的提取，第二种更加方便。
 
+## 1. 去重
+```python
+df = df.drop_duplicates(
+　　subset=['YJML','EJML'], # 去重列，按这些列进行去重
+　　keep='first' # 保存第一条重复数据)
+```
 ## 各种小代码
 
 df.columns.size #计算列数
