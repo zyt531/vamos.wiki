@@ -17,9 +17,16 @@ free/top
 
 `scp -rp multizj.csv 15.75.7.58:~` #拷到地址为15.75.7.58的根目录~
 
+
+## 查看个数
 ### 查看文件夹中文件数目
 `ls folder(文件夹名)|wc -l`
 
+### 查看当前目录下，名字中包括prepare的txt的总行数
+`cat *prepare* | wc -l`
+
+### 查看单个目录下行数
+wc -l a.txt
 
 ### 删除带有固定字符串的一般文件
 `find ./ -type f -name "*.txt" -ok rm {} \;`
