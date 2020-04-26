@@ -111,6 +111,13 @@ ls               #列出显式图片
 cd date
 
 ### bash文件自动化下图
+
+vim 建立文件，并编写文件 
+
+`chmod a+x 文件名` 为文件授权
+
+如果循环读取txt，用`vi 文件名`生成txt，再讲文字从notepad里复制过去。（别用记事本，乱码）
+
 ```linux
 #!/bin/bash
 
