@@ -32,7 +32,7 @@ wc -l a.txt
 ## 压缩
 ### 普通压缩
 `zip -r -q black_0324(压缩包名) 1585049602482(文件夹名)`
-### 分卷压缩
+### [分卷压缩](https://blog.csdn.net/baggio1006/article/details/17503113)
 tar -czf - proc(文件名) | split -b 2m -d - proc.tar.gz
 
 ### 删除带有固定字符串的一般文件
