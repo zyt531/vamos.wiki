@@ -1,3 +1,4 @@
+
 ### 内存总量/cpu总量
 free/top
 
@@ -27,6 +28,12 @@ free/top
 
 ### 查看单个目录下行数
 wc -l a.txt
+
+## 压缩
+### 普通压缩
+`zip -r -q black_0324(压缩包名) 1585049602482(文件夹名)`
+### 分卷压缩
+tar -czf - proc(文件名) | split -b 2m -d - proc.tar.gz
 
 ### 删除带有固定字符串的一般文件
 `find ./ -type f -name "*.txt" -ok rm {} \;`
