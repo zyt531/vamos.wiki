@@ -178,3 +178,5 @@ echo "----end-----"
 修改config.json，对应表名，列名
 java -jar engine-1.0-SNAPSHOT.jar -j init_fjrl_1227
 合并结果，prepare.txt
+在后台跑 `nohup java -jar engine-1.0-SNAPSHOT.jar -j init_fjrl_1227 &`
+查看进度 `vim nohup.out` ---`/worker`
