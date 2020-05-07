@@ -16,6 +16,7 @@ python
   * [Pandas](https://github.com/zyt531/vamos/wiki/Pandas)
   * [numpy](https://github.com/zyt531/vamos/wiki/numpy)
   * [各类接口](https://github.com/zyt531/vamos/wiki/%E5%90%84%E7%B1%BB%E6%8E%A5%E5%8F%A3)
+  * [压缩文件](https://github.com/zyt531/vamos/wiki/Zipfile)
 
 Linux
 * [linux工作使用](https://github.com/zyt531/vamos/wiki/linux%E5%B7%A5%E4%BD%9C%E4%BD%BF%E7%94%A8)
