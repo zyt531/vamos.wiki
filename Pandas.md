@@ -107,6 +107,16 @@ df = df.drop_duplicates(
 　　subset=['YJML','EJML'], # 去重列，按这些列进行去重
 　　keep='first' # 保存第一条重复数据)
 ```
+
+## 1. 筛选
+### 根据列值条件选取行
+https://www.jb51.net/article/164863.htm
+```python
+# 多种条件的选取 用 &
+df.loc[(df['column'] == some_value) & df['other_column'].isin(some_values)]
+```
+tips:多种条件，需要用括号括起所有条件。
+
 ## 各种小代码
 
 df.columns.size #计算列数
