@@ -116,7 +116,11 @@ https://www.jb51.net/article/164863.htm
 df.loc[(df['column'] == some_value) & df['other_column'].isin(some_values)]
 ```
 tips:多种条件，需要用括号括起所有条件。
-
+### 根据列索引选取指定列
+```python
+df1=df[[0,2]]#选取索引为0，2位置的列
+```
+tips：需要使用索引列表形式，即索引外需要用方括号，这里有2个方括号。
 ## 各种小代码
 
 df.columns.size #计算列数
