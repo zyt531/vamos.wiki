@@ -15,6 +15,7 @@ python
   * [常用代码整理](https://github.com/zyt531/vamos/wiki/%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86)
   * [Pandas](https://github.com/zyt531/vamos/wiki/Pandas)
   * [numpy](https://github.com/zyt531/vamos/wiki/numpy)
+  * [画图-Matplotlib](https://github.com/zyt531/vamos/wiki/%E7%94%BB%E5%9B%BE-Matplotlib)
   * [各类接口](https://github.com/zyt531/vamos/wiki/%E5%90%84%E7%B1%BB%E6%8E%A5%E5%8F%A3)
   * [压缩文件](https://github.com/zyt531/vamos/wiki/Zipfile)
 
