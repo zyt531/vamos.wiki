@@ -29,3 +29,4 @@ work
 * [各种操作小tips](https://github.com/zyt531/vamos/wiki/%E5%90%84%E7%A7%8D%E6%93%8D%E4%BD%9C%E5%B0%8Ftips)
 
 java
+* [java基础](https://github.com/zyt531/vamos/wiki/java%E5%9F%BA%E7%A1%80)
