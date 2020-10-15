@@ -63,7 +63,17 @@ select percentile_cont(0.5) within group (order by qty)
 from doba.rollup_test 
 group by c1;
 ```
-
+## 数学函数
+```sql
+select cbrt(27),--立方根
+        ceiling(5.2),--返回结果为：不小于参数的最小的整数，可用于分页问题ceiling(order/page_size)
+	floor(10.9),
+	exp(1),
+	ln(exp(1)),
+	pi(),
+	power(4,3),
+	round(3.14,1);
+```
 # 赋值类：
 ## generate_series
 批量更新规则数据。
