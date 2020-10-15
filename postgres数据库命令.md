@@ -90,10 +90,11 @@ select generate_series(to_date('20130403','yyyymmdd'), to_date('20130404','yyyym
 ```
 
 ## 字符串函数
-###字符替换
+### 字符替换&位置
 ```sql
 select overlay('Txxxas' placing 'hom' from 2 for 5);   -- 将位于位置2开始的5个字符替换成'hom'
 select replace('Txxxas' ,'xxx','hom');	-- 基于内容
+select position('om' in 'Thoms');--3
+select strpos('aihuishou','hui');--3
 ```
 
-### 位置
