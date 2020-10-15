@@ -56,9 +56,23 @@ group by date;
 ```
 
 # 计算类：
+## 中位数
 -- 获取每个组的中位数(0.5)
 ```sql
 select percentile_cont(0.5) within group (order by qty)
 from doba.rollup_test 
 group by c1;
+```
+
+# 赋值类：
+## generate_series
+批量更新规则数据。
+
+可以用来做序列，增加日期，做ip地址，方法见链接
+
+https://www.cnblogs.com/mchina/archive/2013/04/03/2997722.html
+```sql
+select generate_series(1, 10);--1,2,3...
+select generate_series(1, 10, 3);--1,4,7,10
+select generate_series(to_date('20130403','yyyymmdd'), to_date('20130404','yyyymmdd'), '3 hours');  
 ```
