@@ -55,7 +55,7 @@ from c2b.doba_test_abc
 group by date;
 ```
 
-## string_agg
+## string_agg/array_agg
 聚合函数，将组内的字符合并成一个字符
 ```sql
 select c1,string_agg(c2::text,'-' order by c2 desc)--把c2列的内容，按c2列倒叙排列并用-连接成一整个字符
