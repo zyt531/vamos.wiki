@@ -44,6 +44,7 @@ order by col1 asc ,col2 asc;
 ROLLUP经常用于生成报表的小计和总计。
 
 ## filter
+用于聚合函数的筛选功能
 ```sql
 --计算在filter条件下，每天手机设备的数量
 select
