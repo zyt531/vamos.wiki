@@ -114,6 +114,9 @@ select trim(leading 'x' from 'xxThomsxx') as a,ltrim('xxThomsxx','x') as b,--删
 ```sql
 select 	*,unnest(string_to_array(answer,'┋'))--将answer列转为数组，用┋分割，并将数组转为列，1行数据会变成多行，unnest列值为answer列分割值依次往下
 fromc2b.monthly_questionnaire_door_vba_2020 limit 10;
+
+select *,regexp_split_to_table(answer,'┋')--分割字符串为表
+from c2b.monthly_questionnaire_door_vba_2020 limit 10;
 ------------------
 origin：aaa，{1┋2┋3}
 result：aaa，1
