@@ -31,3 +31,15 @@ limit 10;
 With语句引用了表表达式或者CTEs(一种临时数据的存储方式)，可以看做是一个查询语句的临时表。
 
 https://blog.csdn.net/u013452335/article/details/81946192
+
+## rollup
+```sql
+select case when c1 is null then '总计' else c1 end as col1,
+		case when c2 is null then c1 || '小计' else c2::text end as col2,
+		sum(qty) as c3 
+from rollup_test
+group by rollup(c1,c2)
+order by col1 asc ,col2 asc;
+```
+ROLLUP经常用于生成报表的小计和总计。
+
