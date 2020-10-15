@@ -98,17 +98,20 @@ select generate_series(to_date('20130403','yyyymmdd'), to_date('20130404','yyyym
 ```
 
 ## 字符串函数
-### 字符替换&位置&删除前后缀
+### 字符替换&位置&删除
 ```sql
+--字符替换
 select overlay('Txxxas' placing 'hom' from 2 for 5);   -- 将位于位置2开始的5个字符替换成'hom'
 select replace('Txxxas' ,'xxx','hom');	-- 基于内容
-
+--位置
 select position('om' in 'Thoms');--3
 select strpos('aihuishou','hui');--3
-
+--删除前后缀
 select trim(leading 'x' from 'xxThomsxx') as a,ltrim('xxThomsxx','x') as b,--删除最左前缀
        trim(trailing 'x' from 'xxThomsxx') as c,rtrim('xxThomsxx','x') as d,--删除最右后缀
        trim(both 'x' from 'xxxThomsxxx')as e;--删除前后缀
+--删除数组中元素
+select array_remove(array[1,2,2,3,4,5],2);	
 ```
 ### 数组转为列
 ```sql
