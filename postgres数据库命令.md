@@ -110,4 +110,13 @@ select trim(leading 'x' from 'xxThomsxx') as a,ltrim('xxThomsxx','x') as b,--删
        trim(trailing 'x' from 'xxThomsxx') as c,rtrim('xxThomsxx','x') as d,--删除最右后缀
        trim(both 'x' from 'xxxThomsxxx')as e;--删除前后缀
 ```
-
+### 数组转为列
+```sql
+select 	*,unnest(string_to_array(answer,'┋'))--将answer列转为数组，用┋分割，并将数组转为列，1行数据会变成多行，unnest列值为answer列分割值依次往下
+fromc2b.monthly_questionnaire_door_vba_2020 limit 10;
+------------------
+origin：aaa，{1┋2┋3}
+result：aaa，1
+        aaa，2
+        aaa，3
+```
