@@ -111,7 +111,9 @@ select trim(leading 'x' from 'xxThomsxx') as a,ltrim('xxThomsxx','x') as b,--删
        trim(trailing 'x' from 'xxThomsxx') as c,rtrim('xxThomsxx','x') as d,--删除最右后缀
        trim(both 'x' from 'xxxThomsxxx')as e;--删除前后缀
 --删除数组中元素
-select array_remove(array[1,2,2,3,4,5],2);	
+select array_remove(array[1,2,2,3,4,5],2);
+-- 提取字串
+select substring('Thoms' from 2 for 3);--hom	
 ```
 ### 数组转为列
 ```sql
