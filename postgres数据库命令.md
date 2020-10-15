@@ -89,8 +89,11 @@ select generate_series(1, 10, 3);--1,4,7,10
 select generate_series(to_date('20130403','yyyymmdd'), to_date('20130404','yyyymmdd'), '3 hours');  
 ```
 
-## 字符替换
+## 字符串函数
+###字符替换
 ```sql
 select overlay('Txxxas' placing 'hom' from 2 for 5);   -- 将位于位置2开始的5个字符替换成'hom'
 select replace('Txxxas' ,'xxx','hom');	-- 基于内容
 ```
+
+### 位置
