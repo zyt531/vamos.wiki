@@ -32,6 +32,7 @@ With语句引用了表表达式或者CTEs(一种临时数据的存储方式)，�
 
 https://blog.csdn.net/u013452335/article/details/81946192
 
+# 聚合类：
 ## rollup
 ```sql
 select case when c1 is null then '总计' else c1 end as col1,
@@ -43,6 +44,7 @@ order by col1 asc ,col2 asc;
 ```
 ROLLUP经常用于生成报表的小计和总计。
 
+
 ## filter
 用于聚合函数的筛选功能
 ```sql
@@ -51,4 +53,12 @@ select
 	count(distinct device_id)filter(where user_id=0 and city='上海') as uv_shanghai_0  			-- 多条件filter
 from c2b.doba_test_abc 
 group by date;
+```
+
+# 计算类：
+-- 获取每个组的中位数(0.5)
+```sql
+select percentile_cont(0.5) within group (order by qty)
+from doba.rollup_test 
+group by c1;
 ```
