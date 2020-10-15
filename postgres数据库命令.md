@@ -43,3 +43,11 @@ order by col1 asc ,col2 asc;
 ```
 ROLLUP经常用于生成报表的小计和总计。
 
+## filter
+```sql
+--计算在filter条件下，每天手机设备的数量
+select
+	count(distinct device_id)filter(where user_id=0 and city='上海') as uv_shanghai_0  			-- 多条件filter
+from c2b.doba_test_abc 
+group by date;
+```
