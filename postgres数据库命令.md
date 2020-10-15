@@ -67,12 +67,14 @@ group by c1;
 ```sql
 select cbrt(27),--立方根
         ceiling(5.2),--返回结果为：不小于参数的最小的整数，可用于分页问题ceiling(order/page_size)
-	floor(10.9),
+	floor(10.9),--向下取整
 	exp(1),
 	ln(exp(1)),
 	pi(),
-	power(4,3),
-	round(3.14,1);
+	power(4,3),--a的b次方
+	round(3.14,1) --保留几位小数，round(cast(a/b as numeric), 2) 这个就可以用
+        mod(23,4) --取余数
+        random() --0.0到1.0之间的随机数值double 
 ```
 # 赋值类：
 ## generate_series
