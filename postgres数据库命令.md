@@ -128,3 +128,11 @@ result：aaa，1
         aaa，2
         aaa，3
 ```
+### 字符串匹配-正则
+```sql
+select substring('efaofo0ababswbr' from 'o.*') ;--从o开始到字符串结束
+select substring('efaofo0ababswbr' from 'o.*?b') ;
+select substring('efaofo0ababswbr' from 'o.+?b') ;-- o到第一个b结束，后面有b不再截取
+select substring('efaofo0ababswbr' from 'o.*b') ;-- 第一个o到最后一个b
+select substring('1002016a13b42016d346e' from '^2016\d+');-- ^2016表示以2016开头，\d表示数字，+表示1个以上
+```
