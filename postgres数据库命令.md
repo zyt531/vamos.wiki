@@ -137,4 +137,7 @@ select substring('efaofo0ababswbr' from 'o.*b') ;-- 第一个o到最后一个b
 select substring('20161342016346' from '^2016\d+');-- 匹配2016开头的数字字符串-20161342016346
 select substring('2016a13b446e' from '^2016.+');-- 匹配2016开头的字符串-2016a13b446e
 select substring('1002016a13b446e' from '2016.+');-- 匹配字符串中2016开头的字符子串-2016a13b446e
+select substring('name13800011132'  from '[\u4e00-\u9fa5a-zA-Z]+');-- 取汉字或字母
+select substring('姓名13800011aaa32123'  from '\d+[^0-9]+\d+');-- 数字+非数字+数字- 结果：13800011aaa32123
+select substring('姓名13800011aaa32123'  from '(\d+)[^0-9]+(\d+)');-- 满足数字+非数字+数字组合，只捕获第一段数字- 结果：13800011
 ```
