@@ -140,4 +140,5 @@ select substring('1002016a13b446e' from '2016.+');-- 匹配字符串中2016开�
 select substring('name13800011132'  from '[\u4e00-\u9fa5a-zA-Z]+');-- 取汉字或字母
 select substring('姓名13800011aaa32123'  from '\d+[^0-9]+\d+');-- 数字+非数字+数字- 结果：13800011aaa32123
 select substring('姓名13800011aaa32123'  from '(\d+)[^0-9]+(\d+)');-- 满足数字+非数字+数字组合，只捕获第一段数字- 结果：13800011
+SELECT regexp_replace('姓名13800011aaa32123', '[^0-9]+','','g');-- 将字符串中非数字替换成空-1380001132123
 ```
