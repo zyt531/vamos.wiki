@@ -19,3 +19,17 @@ case when a='B' then c3  end as a2,
 case when a='C' then c3  end as a3
 from table x;--表x有3列，select后数据为表x+a1,a2,a3，共6列
 ```
+### 利用第二个表信息给第一个表打标签
+```sql
+with Alist as 
+(
+	select s.a from generate_series(1,100,1) as s(a)-- 0-100的数字，等差1：1,2,3,4,5,6....100
+)
+,Blist as 
+(
+	select s.b from generate_series(1,100,3) as s(b)-- 0-100数字，等差3：1,4,7,10,13....100
+)
+select  a,
+	case when exists(select 1 from Blist where Blist.b = Alist.A) then 1 else 0 end as flag-- 如果Alist中的值在Blist能找到，则标记1，否则标记0
+from Alist
+```
