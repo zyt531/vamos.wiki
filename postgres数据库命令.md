@@ -202,7 +202,10 @@ select date_trunc('year',current_date) as firstDayofYear,--今年的第一天
 select date_trunc('day',now()) + interval '7 d ';--每周今天
 select date_trunc('month',now()) + interval '15 d 9 h 30 min';	--每月15号9点半		
 ```
-
+### 计算时间差age()
+```sql
+select extract('year' from age(current_date , '2018-6-1')) *12 + extract('month' from age(current_date , '2018-6-1'))-- 获取2个日期相差月份数
+```
 
 ## 格式转换
 ### 保留小数位数
