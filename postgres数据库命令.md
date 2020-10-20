@@ -142,6 +142,16 @@ select substring('姓名13800011aaa32123'  from '\d+[^0-9]+\d+');-- 数字+非�
 select substring('姓名13800011aaa32123'  from '(\d+)[^0-9]+(\d+)');-- 满足数字+非数字+数字组合，只捕获第一段数字- 结果：13800011
 SELECT regexp_replace('姓名13800011aaa32123', '[^0-9]+','','g');-- 将字符串中非数字替换成空-1380001132123
 ```
+### 分列函数split_part
+split_part(string text, delimiter text2, field int)
+
+text要切割的字段； text2按照什么形式切割 int截取的位置
+
+```sql
+select split_part('thoms,male,22,street 12323',',',1) as name,
+		 split_part('thoms,male,22,street 12323',',',2) as sex,
+		 split_part('thoms,male,22,street 12323',',',3) as age;
+```
 
 ### 注意事项
 1. 分号的表示
