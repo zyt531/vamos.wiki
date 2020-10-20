@@ -119,7 +119,7 @@ select cbrt(27),--立方根
         mod(23,4) --取余数
         random() --0.0到1.0之间的随机数值double 
 ```
-##极值
+## 极值
 ```sql
 select greatest(2,1,8) as largest,
 	least(2,1,8) as smallest;
@@ -135,7 +135,24 @@ select stddev(x) as std,--样本标准差
 	variance(x) as var--样本方差
 	from stat;
 ```
-
+## 随机抽样
+### 整体抽样
+```sql
+--抽取上周10%的样品
+select * from table a
+where random()<=0.1 and create_date between current_date - 7 and current_date -1;--10%概率，上周中抽样
+```
+### 分组抽样
+```sql
+--抽取上周每日1000份样品
+with a as (
+  select 
+      create_date,recycle_product_no,
+      row_number()over(partition by create_date order by random() asc) as rnk --按创建日分组，并随机排序
+      from dw.dw_source_recycle_order_product_detail as od
+)
+select * from a where rnk <=1000 and create_date between current_date - 7 and current_date -1;
+```
 
 # 赋值类：
 ## generate_series
