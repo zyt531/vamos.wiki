@@ -33,7 +33,7 @@ With语句引用了表表达式或者CTEs(一种临时数据的存储方式)，�
 https://blog.csdn.net/u013452335/article/details/81946192
 
 # 表操作
-##索引
+## 索引
 ```sql
 -- 创建索引
 create  index idx_city on doba.doba_city_level_mapping(city_id);
