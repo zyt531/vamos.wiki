@@ -183,6 +183,7 @@ result：aaa，1
 ```
 ### 字符串匹配-正则
 ```sql
+select substring('efaofo0ababswbr' ,3,5) ;--从第3位开始截取，截取长度为5；
 select substring('efaofo0ababswbr' from 'o.*') ;--从o开始到字符串结束
 select substring('efaofo0ababswbr' from 'o.*?b') ;
 select substring('efaofo0ababswbr' from 'o.+?b') ;-- o到第一个b结束，后面有b不再截取
