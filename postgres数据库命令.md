@@ -11,6 +11,7 @@ select Reg(2,1);
 ```
 $$ 意思是 实际代码的开始，当遇到下一个 $$ 的时候，为代码的结束
 
+# 基本语法
 ## with
 ### CET表达式
 ```sql
@@ -31,6 +32,26 @@ limit 10;
 With语句引用了表表达式或者CTEs(一种临时数据的存储方式)，可以看做是一个查询语句的临时表。
 
 https://blog.csdn.net/u013452335/article/details/81946192
+## case when
+```sql
+select *,
+case when c1='A' then 'a'  
+ when c1='B' then 'b'
+ when c1='C' then 'c'  
+end as day1
+from zyt;--生产day1列，根据c1列数值赋值a，b，c
+
+select *,
+case when a='A' then c3  end as a1,--将a列值为A的c3列内容，放置在a1列
+case when a='B' then c3  end as a2,
+case when a='C' then c3  end as a3
+from table x;--表x有3列，select后数据为表x+a1,a2,a3，共6列
+```
+case和end之间的判断不用','分割。
+
+用一次end，就会多生成一列。
+
+
 
 # 表操作
 ## 索引
