@@ -153,7 +153,23 @@ with a as (
 )
 select * from a where rnk <=1000 and create_date between current_date - 7 and current_date -1;
 ```
+### 分组按比例抽样
+```sql
+WITH randomID AS (
+    -- First assign a random ID to all rows. This will give us a random order.
+    SELECT *, random() as random FROM zyt
+),
+countGroups AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY c1 ORDER BY random) AS rowcnt FROM randomID
+)
+-- Now we get the data
 
+SELECT * 
+    FROM countGroups a1
+    WHERE rowcnt <= (
+        SELECT MAX(rowcnt) / 2 FROM countGroups a2 WHERE a1.c1 = a2.c1
+    )
+```
 # 赋值类：
 ## generate_series
 批量更新规则数据。
