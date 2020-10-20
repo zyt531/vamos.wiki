@@ -33,3 +33,14 @@ select  a,
 	case when exists(select 1 from Blist where Blist.b = Alist.A) then 1 else 0 end as flag-- 如果Alist中的值在Blist能找到，则标记1，否则标记0
 from Alist
 ```
+
+### 数据累乘
+```sql
+with V as 
+(
+	select s.a from generate_series(1,10,4) as s(a)
+	-- 生成 ,1,5,9三个数字
+)
+select cast(exp(sum(ln(a))) as numeric(10,0)) as m from V
+-- 先计算ln(1)+ln(5)+ln(9)，等同于ln(1*5*9)=k，然后计算exp(k) = 1*5*9 = 45
+```
