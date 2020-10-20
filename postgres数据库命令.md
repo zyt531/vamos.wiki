@@ -166,7 +166,7 @@ with a as
 select * from a where name not like '%' || chr(59) || '%' --result:tangzheng2
 ```
 ## 时间函数
-### 截取日期 day_part/extract
+### 截取日期内容 day_part/extract
 http://blog.qdac.cc/?p=70
 
 EXTRACT(field FROM sorcetype source)/day_part(field,source)
@@ -193,6 +193,17 @@ select date_part('year',current_date) as year,--2020
         extract(doy from current_date) as dayofyear,--294
 	extract(isodow from current_date) as dayofweek;--2
 ```
+### 截断日期date_trunc()
+date_trunc(field,timestamp)+interval‘time’ 截取timestamp在field维度的第一天+自己设定的时间
+```sql
+select date_trunc('year',current_date) as firstDayofYear,--今年的第一天
+		 date_trunc('month',current_date) as firstDayofMonth,--这个月的第一天
+		 date_trunc('week',current_date) as firstDayofWeek;--这周的第一天
+select date_trunc('day',now()) + interval '7 d ';--每周今天
+select date_trunc('month',now()) + interval '15 d 9 h 30 min';	--每月15号9点半		
+```
+
+
 ## 格式转换
 ### 保留小数位数
 ```sql
