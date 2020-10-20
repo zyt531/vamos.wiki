@@ -84,6 +84,24 @@ select cbrt(27),--立方根
         mod(23,4) --取余数
         random() --0.0到1.0之间的随机数值double 
 ```
+##极值
+```sql
+select greatest(2,1,8) as largest,
+	least(2,1,8) as smallest;
+```
+## 统计函数
+https://www.cnblogs.com/alianbog/p/5674838.html
+```sql
+select regr_slope(y,x) as slope,--根据所有输入点(X,Y)利用最小二乘法计算一个线性方程式。然后返回该直线的斜率
+       regr_intercept(y,x) as intercept,--根据所有输入点(X,Y)利用最小二乘法计算一个线性方程式。然后返回该直线的Y轴截距
+       regr_r2(y,x) as Rsquare --相关系数平方
+from stat;
+select stddev(x) as std,--样本标准差
+	variance(x) as var--样本方差
+	from stat;
+```
+
+
 # 赋值类：
 ## generate_series
 批量更新规则数据。
