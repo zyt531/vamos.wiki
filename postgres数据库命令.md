@@ -165,3 +165,36 @@ with a as
 )
 select * from a where name not like '%' || chr(59) || '%' --result:tangzheng2
 ```
+## 时间函数
+### 截取日期 day_part/extract
+http://blog.qdac.cc/?p=70
+
+EXTRACT(field FROM sorcetype source)/day_part(field,source)
+
+有效数据域名字field:
+
+> century 世纪, year年, quarter季度, month月份,week年中的第几周, day 月份里的天, hour 小时, minute分钟, second秒,
+
+>  doy一年中的第几天, isodow星期几，
+
+> decade 年份/10, 
+```sql
+select current_date;--2020-10-20
+select now();--2020-10-20 11:03:54.17225+08
+
+select date_part('year',current_date) as year,--2020
+        extract('quarter' from current_date) as quarter,--4
+	date_part('month',current_date) as month,--10
+	date_part('week',current_date) as week,--43
+	extract('day' from current_date) as day,--20
+        extract('hour' from now()) as hour,--11
+        extract('minute' from now()) as minute,--03
+        cast(extract('second' from now()) as decimal(18,0)) as second,--54,用cast保留2位小数
+        extract(doy from current_date) as dayofyear,--294
+	extract(isodow from current_date) as dayofweek;--2
+```
+## 格式转换
+###保留小数位数
+```sql
+cast(column as DECIMAL(18,2))--将column转换为数字，并保留2位小数
+```
