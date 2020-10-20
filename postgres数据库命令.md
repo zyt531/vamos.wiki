@@ -142,3 +142,16 @@ select substring('姓名13800011aaa32123'  from '\d+[^0-9]+\d+');-- 数字+非�
 select substring('姓名13800011aaa32123'  from '(\d+)[^0-9]+(\d+)');-- 满足数字+非数字+数字组合，只捕获第一段数字- 结果：13800011
 SELECT regexp_replace('姓名13800011aaa32123', '[^0-9]+','','g');-- 将字符串中非数字替换成空-1380001132123
 ```
+
+### 注意事项
+1. 分号的表示
+分号用||chr(59)||表示
+```sql
+with a as 
+(
+	select 'tang' || chr(59)  || 'zheng1' as name  --tang;zheng1
+	union 
+	select 'tangzheng2' as name
+)
+select * from a where name not like '%' || chr(59) || '%' --result:tangzheng2
+```
