@@ -194,7 +194,7 @@ select date_part('year',current_date) as year,--2020
 	extract(isodow from current_date) as dayofweek;--2
 ```
 ## 格式转换
-###保留小数位数
+### 保留小数位数
 ```sql
 cast(column as DECIMAL(18,2))--将column转换为数字，并保留2位小数
 ```
