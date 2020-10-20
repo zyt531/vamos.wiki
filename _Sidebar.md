@@ -25,7 +25,7 @@ Linux
 数据库
 * [数据库指令](https://github.com/zyt531/vamos/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%8C%87%E4%BB%A4)
 * [数据库概念](https://github.com/zyt531/vamos/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%A6%82%E5%BF%B5)
-* [postgres数据库命令](https://github.com/zyt531/vamos/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%91%BD%E4%BB%A4)
+* [postgres数据库命令](https://github.com/zyt531/vamos/wiki/postgres%E6%95%B0%E6%8D%AE%E5%BA%93%E5%91%BD%E4%BB%A4)
 
 work
 * [各种操作小tips](https://github.com/zyt531/vamos/wiki/%E5%90%84%E7%A7%8D%E6%93%8D%E4%BD%9C%E5%B0%8Ftips)
