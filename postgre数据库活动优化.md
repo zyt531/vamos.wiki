@@ -50,3 +50,16 @@ pg_cancel_backend和pg_terminate_backend发送信号(SIGINT或分别SIGTERM)到�
 > select pg_terminate_backend(40259);
 
 根据识别任务中显示的进程ID S2.procpid，来终止任务。
+
+### 优化分布
+分布键优化：用于均衡节点计算负载。将计算量平均到每个节点，提高效率。
+```sql
+-- Step 1 检查节点的任务分布
+select gp_segment_id,count(1) from c2b.doba_tz_iphone_release_monitor_order_detail_01  group by 1 order by 2 desc;
+-- Step 2 查看表格字段
+select * from c2b.doba_tz_iphone_release_monitor_order_detail_01 limit 2;
+-- Step 3 修改节点的分布（用最小粒度做分布键）
+alter table c2b.doba_tz_iphone_release_monitor_order_detail_01 set distributed by (create_product_sku_id,create_product_level_id);
+--查看节点数目
+select count(distinct gp_segment_id) from c2b.doba_tz_iphone_release_monitor_order_detail_01;
+```
