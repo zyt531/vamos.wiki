@@ -81,6 +81,7 @@ group by rollup(c1,c2)
 order by col1 asc ,col2 asc;
 ```
 ROLLUP经常用于生成报表的小计和总计。
+rollup=group by A,B union group by A union null,会显示A,B的值，A的小计，总的小计。
 
 
 ## filter
