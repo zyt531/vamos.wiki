@@ -66,6 +66,9 @@ drop index if exists doba.idx_city;
 -- 查看索引(index)
 select * from pg_indexes where tablename =  'doba_city_level_mapping'
 ```
+##删除表
+###truncate
+> TRUNCATE TABLE  table_name;--删除表数据，不删除表结构，用于更新月报表
 
 # 聚合类：
 ## rollup
