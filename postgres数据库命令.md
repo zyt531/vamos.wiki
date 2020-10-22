@@ -66,9 +66,10 @@ drop index if exists doba.idx_city;
 -- 查看索引(index)
 select * from pg_indexes where tablename =  'doba_city_level_mapping'
 ```
-##删除表
-###truncate
-> TRUNCATE TABLE  table_name;--删除表数据，不删除表结构，用于更新月报表
+## 删除表
+
+### truncate
+> TRUNCATE TABLE  table_name;--删除表数据，不删除表结构，用于更新月报表，可以不删除使用该表的人的权限
 
 # 聚合类：
 ## rollup
@@ -302,4 +303,11 @@ select extract('year' from age(current_date , '2018-6-1')) *12 + extract('month'
 ### 保留小数位数
 ```sql
 cast(column as DECIMAL(18,2))--将column转换为数字，并保留2位小数
+```
+
+## 空值处理
+### coalesce
+返回其参数中第一个非空表达式
+```sql
+select COALESCE(null,null,now(),'');
 ```
