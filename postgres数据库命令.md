@@ -76,7 +76,8 @@ select * from pg_indexes where tablename =  'doba_city_level_mapping'
 窗口函数 over(partition by c1,c2 order by c2 asc frame_clause)
 ### [ frame_clause ]
 > rows BETWEEN frame_start AND frame_end
-frame_start & frame_end:UNBOUNDED PRECEDING 组开头，value PRECEDING 向上value行，CURRENT ROW 现有位置，value FOLLOWING 向下value行，UNBOUNDED FOLLOWING组结尾。
+
+frame_start & frame_end: UNBOUNDED PRECEDING 组开头，value PRECEDING 向上value行，CURRENT ROW 现有位置，value FOLLOWING 向下value行，UNBOUNDED FOLLOWING组结尾。
 ```sql
 with T as (
   select * from (values('a',1),('a',1),('a',1),('b',1),('b',2),('b',3)) as data(col1,col2)
