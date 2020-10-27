@@ -71,6 +71,23 @@ select * from pg_indexes where tablename =  'doba_city_level_mapping'
 ### truncate
 > TRUNCATE TABLE  table_name;--删除表数据，不删除表结构，用于更新月报表，可以不删除使用该表的人的权限
 
+# 窗口函数
+## 语法
+窗口函数 over(partition by c1,c2 order by c2 asc frame_clause)
+### [ frame_clause ]
+> rows BETWEEN frame_start AND frame_end
+frame_start & frame_end:UNBOUNDED PRECEDING 组开头，value PRECEDING 向上value行，CURRENT ROW 现有位置，value FOLLOWING 向下value行，UNBOUNDED FOLLOWING组结尾。
+```sql
+with T as (
+  select * from (values('a',1),('a',1),('a',1),('b',1),('b',2),('b',3)) as data(col1,col2)
+  )
+select col1,col2,
+row_number() OVER(partition by col1 order by col2 ),--分组加序列号
+sum(col2) OVER(partition by col1 order by col2  rows between unbounded preceding and current row),--分组累加
+sum(col2) OVER(partition by col1 order by col2  rows between 1  preceding and current row)--分组计算上一列到现有位置的值
+from T;
+```
+
 # 聚合类：
 ## rollup
 ```sql
