@@ -72,6 +72,7 @@ select * from pg_indexes where tablename =  'doba_city_level_mapping'
 > TRUNCATE TABLE  table_name;--删除表数据，不删除表结构，用于更新月报表，可以不删除使用该表的人的权限
 
 # 窗口函数
+http://www.postgres.cn/docs/9.3/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS
 ## 语法
 窗口函数 over(partition by c1,c2 order by c2 asc frame_clause)
 ### [ frame_clause ]
