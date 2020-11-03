@@ -60,10 +60,22 @@ loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的�
 ## 1. 列&行
 ### 删列
 ```python
-df.drop(columns=['attrs'],axis=1,inplace=True)
+DataFrame.drop(labels=None,axis=0, index=None, columns=None, inplace=False)
 ```
-axis=1时，删列。否则，删行。
+参数说明：
+
+> labels 就是要删除的行列的名字，用列表给定
+
+> axis=1时，删列。否则，默认删行
+
+> index 直接指定要删除的行
+
+> columns 直接指定要删除的列
+
+> inplace=False，默认该删除操作不改变原数据,inplace=True，则会直接在原数据上进行删除操作，删除后无法返回。
+https://blog.csdn.net/weixin_44266650/article/details/88416718
 * inplace需要设置为True，才在原有df的基础上删除。否则，要用`df_new=df_old.drop()`
+
 ### 新增列
 `df['列名']=None`
 
@@ -123,4 +135,6 @@ df1=df[[0,2]]#选取索引为0，2位置的列
 tips：需要使用索引列表形式，即索引外需要用方括号，这里有2个方括号。
 ## 各种小代码
 
-df.columns.size #计算列数
+'df.columns.size' #计算列数
+'df.shape[1]' #返回列数
+'df.shape[0]/len(df)' 返回行数
