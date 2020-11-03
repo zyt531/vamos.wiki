@@ -6,7 +6,11 @@ source=pd.read_csv('cutcsv.csv', encoding = 'utf-8')
 ```
 * 出现`UnicodeDecodeError: `报错，需要添加`encoding = 'gb18030'`
 * [参数](https://blog.csdn.net/u010801439/article/details/80033341)：sep=';' 设定分隔符；header=None 不读取列名。
-
+## 读取excel文件
+`pd.read_excel(io, sheetname=0,header=0,skiprows=None,index_col=None,names=None,
+                arse_cols=None,date_parser=None,na_values=None,thousands=None, 
+                convert_float=True,has_index_names=None,converters=None,dtype=None,
+                true_values=None,false_values=None,engine=None,squeeze=False,**kwds)`
 
 **裁剪csv文件**
 ```python
