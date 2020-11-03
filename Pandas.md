@@ -136,6 +136,8 @@ df1=df[[0,2]]#选取索引为0，2位置的列
 tips：需要使用索引列表形式，即索引外需要用方括号，这里有2个方括号。
 ## 各种小代码
 
-'df.columns.size' #计算列数
-'df.shape[1]' #返回列数
-'df.shape[0]/len(df)' 返回行数
+`df.columns.size`#计算列数
+
+`df.shape[1]` #返回列数
+
+`df.shape[0]/len(df)` #返回行数
