@@ -142,3 +142,5 @@ tips：需要使用索引列表形式，即索引外需要用方括号，这里�
 `df.shape[1]` #返回列数
 
 `df.shape[0]/len(df)` #返回行数
+
+`df.reset_index(drop=True)` #重置index
