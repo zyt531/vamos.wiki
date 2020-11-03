@@ -11,6 +11,7 @@ source=pd.read_csv('cutcsv.csv', encoding = 'utf-8')
                 arse_cols=None,date_parser=None,na_values=None,thousands=None, 
                 convert_float=True,has_index_names=None,converters=None,dtype=None,
                 true_values=None,false_values=None,engine=None,squeeze=False,**kwds)`
+https://blog.csdn.net/brucewong0516/article/details/79096633
 
 **裁剪csv文件**
 ```python
@@ -42,6 +43,7 @@ df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 # 编辑Daraframe
 ## 1. 生成
 `df=pd.DataFrme()`
+`df = pd.DataFrame(columns = ["ebayno", "p_sku", "sale", "sku"])`
 ## 1. 遍历
 ### 获取列信息
 ```python
@@ -98,6 +100,8 @@ df=df.reindex(columns=col_list,fill_value='20200316') #重定义列，并为新�
 df.to_csv('result.csv',sep=';',header=None,index=None)
 ```
 * fill_value=指定值
+### 插入行数据
+`df = df.append(dframe1.loc[dframe1.p_sku == ps], ignore_index=True)  #忽略索引,往dataframe中插入一行数据`
 
 ## 1. 分组
 ```python
