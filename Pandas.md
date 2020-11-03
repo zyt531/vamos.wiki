@@ -52,6 +52,7 @@ df.loc[行号，列名]-可以为list
 df.loc[i,'avg_count']=avg
 df.loc[i,'attras']=str(attras)[1:-1].replace('\'','') #将attrs列内容替换为属性集合
 df_new.loc[df_new['task_id']==i,'totaltime']=tt #为task_id=i的totaltime列，赋值tt
+list=df.loc[df[col]==value].index #获取col列值为value的索引标签，返回一个列表
 ```
 loc，iloc，ix的区别如下：
 loc通过索引标签读取数据；iloc通过行号读取数据；
