@@ -57,3 +57,69 @@ order by col1 asc ,col2 asc;
 ```
 ROLLUP经常用于生成报表的小计和总计。
 rollup=group by A,B union group by A union null,会显示A,B的值，A的小计，总的小计。
+
+### pg实现指数回归
+```sql
+with base_data as (--得到月份(1,2,3...),残值率(0.9,0.8,0.75...)
+	select
+			month_diff,--月份
+			sum(release_amt)/sum(qty) as release_price,
+			sum(amt)/sum(qty) as saleprice,
+			sum(amt)/sum(release_amt) as depre_ration--残值率
+	from 
+			c2b.doba_depreciation_curve_shopout_agg_result soa
+  where 1=1 and month_diff > 0
+	$if(category)$
+  	   and 	product_category_parent_name = any(string_to_array('$category$',','))
+   $endif$
+  	$if(brand)$
+		and product_brand_name = any(string_to_array('$brand$',','))
+	$endif$
+   $if(product)$
+   	  and product = any(string_to_array('$product$',','))
+   $endif$
+   $if(level)$
+     and product_combine_level_name = any(string_to_array('$level$',','))
+    $endif$
+ 	group by 
+			month_diff
+	order by 
+			month_diff asc 
+)
+,data_ln_y as --得到月份，对应的ln(y)
+(
+	select month_diff,ln(depre_ration) as ln_depre_ration from base_data
+)
+, coe_data as --得到月份和ln(y)的截距和斜率
+(
+select 
+		regr_slope(ln_y.ln_depre_ration,ln_y.month_diff) as b,
+		exp(regr_intercept(ln_y.ln_depre_ration,ln_y.month_diff)) as a
+from data_ln_y as ln_y
+)
+,base_month_data as 
+(
+	select generate_series(1,72) as month
+)
+select 
+		bmd.month,
+		bda.month_diff,
+		round(bda.release_price,0) as release_price,
+		round(bda.saleprice,0) as saleprice,
+		(100.00*bda.depre_ration)::numeric(6,2) as real_depre_ration,
+		(100.00*cod.a*exp(cod.b*bmd.month))::numeric(6,2) as predict_depre_ration--得到预测残值率=a*exp(bx)
+from base_month_data as bmd
+left join base_data as bda on bmd.month = bda.month_diff
+cross join coe_data as cod
+order by bmd.month asc
+```
+已知x,y为月份和残值率。
+
+需要拟合的曲线为，y=a*exp(b*x)需要拟合的曲线，接下来计算a,b
+
+ln(y)=lna+ln(exp(bx))=ln(a)+bx,计算出ln(y),通过ln(y)和x的线性关系得到截距ln(a)和斜率(b)
+
+通过计算exp(ln(a))得到a，得到预期残值计算公式，y=a*exp(b*x)
+
+join72个月的月份信息和含有a,b值的表，得到每个月的残值率。
+
