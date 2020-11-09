@@ -26,6 +26,15 @@ HLOOKUP是按行查找的。LOOKUP有时候会失灵，尽量别用。
 
 含义：返回数组中最小值
 
+**indirect & address**
+> 公式indirect=INDIRECT(字符串形式的单元格) eg.indirect("B4")
+
+> 公式address=ADDRESS(行号, 列号, 返回的引用类型)
+
+含义：indirect返回由文本字符串指定的引用。 此函数立即对引用进行计算，并显示其内容。通常用于，将通过字符串拼接的字符串单元格，变成单元格引用，确保不显示"B4",而是B4单元格的值。
+
+address根据指定行号和列号获得工作表中的某个单元格的地址。通常，要用indirect(address(2,3))获取B3单元格的引用。
+
 **合并单元格成字符串**
 > ="Values("&A2&",'"&B2&"','"&LOWER(C2)&"','"&TEXT(D2,"yyyy-mm-dd")&"',"&E2&",'" & TEXT(F2,"yyyy-mm-dd")&"'),"
 
