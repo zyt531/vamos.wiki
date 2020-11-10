@@ -323,6 +323,7 @@ select extract('year' from age(current_date , '2018-6-1')) *12 + extract('month'
 ```sql
 cast(column as DECIMAL(18,2))--将column转换为数字，并保留2位小数
 ```
+### 转换格式
 
 ## 空值处理
 ### coalesce
