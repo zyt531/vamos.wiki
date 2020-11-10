@@ -323,7 +323,14 @@ select extract('year' from age(current_date , '2018-6-1')) *12 + extract('month'
 ```sql
 cast(column as DECIMAL(18,2))--将column转换为数字，并保留2位小数
 ```
-### 转换格式
+### 转换格式to_char()
+to_char(待转换值，转换格式)
+```sql
+select to_char(123,'000000')--000123，转换值<待转换格式的长度，且用0表示，用0从左补全
+select to_char(123,'00')--##，转换值>待转换格式的长度，且用0/9表示，输出长度为待转换格式的#
+select to_char(123,'9999')--000123，转换值<待转换格式的长度，且用9表示，正常输出
+select to_char((current_date - interval '1 day'),'yyyy-mm-dd')--输出昨天的年月日
+```
 
 ## 空值处理
 ### coalesce
