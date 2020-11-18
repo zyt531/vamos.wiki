@@ -14,6 +14,8 @@ python
   * [其他整体处理](https://github.com/zyt531/vamos/wiki/%E5%85%B6%E4%BB%96%E6%95%B4%E4%BD%93%E5%A4%84%E7%90%86)
 * 代码实现
   * [常用代码整理](https://github.com/zyt531/vamos/wiki/%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86)
+  * 爬虫
+      * [selenium动态渲染页面爬取](https://github.com/zyt531/vamos/wiki/selenium)
   * [Pandas](https://github.com/zyt531/vamos/wiki/Pandas)
   * [numpy](https://github.com/zyt531/vamos/wiki/numpy)
   * [画图-Matplotlib](https://github.com/zyt531/vamos/wiki/%E7%94%BB%E5%9B%BE-Matplotlib)
