@@ -3,6 +3,8 @@ driver.find_element_by_xpath('//input[@类名="kw"]')
 
 https://www.cnblogs.com/simran/p/9234783.html
 
+https://blog.csdn.net/qq_32189701/article/details/100176577
+
 * 相对/绝对定位
 
 相对定位 -- 以// 开头 如：//form//input[@name="phone"]
