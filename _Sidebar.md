@@ -11,6 +11,7 @@ python
   * [类](https://github.com/zyt531/vamos/wiki/%E7%B1%BB)
       * [iterator&generator](https://github.com/zyt531/vamos/wiki/iterator-&-generator)
       * [iterator](https://github.com/zyt531/vamos/wiki/iterator)
+  * [其他整体处理](https://github.com/zyt531/vamos/wiki/%E5%85%B6%E4%BB%96%E6%95%B4%E4%BD%93%E5%A4%84%E7%90%86)
 * 代码实现
   * [常用代码整理](https://github.com/zyt531/vamos/wiki/%E5%B8%B8%E7%94%A8%E4%BB%A3%E7%A0%81%E6%95%B4%E7%90%86)
   * [Pandas](https://github.com/zyt531/vamos/wiki/Pandas)
