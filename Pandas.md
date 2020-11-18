@@ -53,6 +53,16 @@ for i,row in df.iterrows(): #遍历行(元组)
         a=row['attrs']      #获取该行对应列信息
         count=row['total_count']
 ```
+### 空值判断
+对于dataframe数据，如果判断空值，需要用numpy.isnan()
+```python
+import numpy as np
+for i,row in df.iterrows(): #遍历行(元组)
+    if np.isnan(row['age']):
+        row['age']=3
+```
+
+
 ### 赋值-loc&iloc
 df.loc[行号，列名]-可以为list
 ```python
