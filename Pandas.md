@@ -66,6 +66,7 @@ for i,row in df.iterrows(): #遍历行(元组)
 ### 赋值-loc&iloc
 df.loc[行号，列名]-可以为list
 ```python
+a=df.iloc[[行索引]] #a=第i行数据，可以用追加形式存储进csv，来确保程序报错，也能将所有信息保存。
 df.loc[i,'avg_count']=avg
 df.loc[i,'attras']=str(attras)[1:-1].replace('\'','') #将attrs列内容替换为属性集合
 df_new.loc[df_new['task_id']==i,'totaltime']=tt #为task_id=i的totaltime列，赋值tt
