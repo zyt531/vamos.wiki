@@ -13,8 +13,17 @@ https://www.cnblogs.com/simran/p/9234783.html
 
 【文本定位】使用text()元素的text内容 如：//button[text()="登录"]
 
-【模糊定位】使用contains() 包含函数 如：//button[contains(text(),"登录")]、//button[contains(@class,"btn")] 除了contains不是=等于
+【模糊定位】使用contains() 包含函数 如：//button[contains(text(),"登录")]、//button[contains(@class,"btn")] 
 
+【多条件逻辑运算符】and、or；如：//input[@name="phone" and @datatype="m"]
+
+* 选择第几个节点
+
+//div/p[2] 选择div下的第二个p节点 ；
+
+//div/*[2] 选择div下第二个元素
+
+//div/p[position()=2]--position()=2 指定第二个位置； 等价于上面的 //div/p[2]
 
 
 
