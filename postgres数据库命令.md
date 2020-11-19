@@ -90,8 +90,8 @@ sum(col2) OVER(partition by col1 order by col2  rows between 1  preceding and cu
 from T;
 ```
 
-# 聚合类：
-## rollup
+## 聚合类：
+### rollup
 ```sql
 select case when c1 is null then '总计' else c1 end as col1,
 		case when c2 is null then c1 || '小计' else c2::text end as col2,
@@ -104,7 +104,7 @@ ROLLUP经常用于生成报表的小计和总计。
 rollup=group by A,B union group by A union null,会显示A,B的值，A的小计，总的小计。
 
 
-## filter
+### filter
 用于聚合函数的筛选功能
 ```sql
 --计算在filter条件下，每天手机设备的数量
@@ -114,13 +114,34 @@ from c2b.doba_test_abc
 group by date;
 ```
 
-## string_agg/array_agg
+### string_agg/array_agg
 聚合函数，将组内的字符合并成一个字符
 ```sql
 select c1,string_agg(c2::text,'-' order by c2 desc)--把c2列的内容，按c2列倒叙排列并用-连接成一整个字符
 from rollup_test --::是类型转换的意思
 group by c1
 ```
+
+### rank(),dense_rank(),row_number()
+ ```excel
+ name  | score | course | rank 
+-------+-------+--------+------
+ test  |       |      2 |    1
+ iris  |    80 |      2 |    2
+ jacky |    80 |      2 |    3
+ frank |    70 |      2 |    4
+ grace |    50 |      2 |    5
+```
+rank over () 可以把成绩相同的两名是并列，序号会间断，，如下course = 2 的结果rank值为：1 2 2 4 5
+
+dense_rank()和rank over()很相似，可以把学生成绩并列不间断顺序排名，如下course = 2 的结果rank值为：1 2 2 3 4
+
+row_number 可以把相同成绩的连续排名，如下 course = 2 的结果rank值为：1 2 3 4 5
+```sql
+row_number() over(partition by course order by score desc) as rank
+row_number() over(order by score desc) as rank--用于生成不间断索引列
+```
+
 
 # 计算类：
 ## 中位数
