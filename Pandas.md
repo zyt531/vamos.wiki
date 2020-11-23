@@ -42,9 +42,23 @@ source.to_csv('cut.csv',encoding='utf-8_sig',index=False) #source为dataframe格
 df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 ```
 # 编辑Daraframe
-## 1. 生成
+## 1. 数据准备
+### 生成
 `df=pd.DataFrme()`
 `df = pd.DataFrame(columns = ["ebayno", "p_sku", "sale", "sku"])`
+
+### 格式转换
+**时间格式**
+```python
+import datetime
+import time
+from datetime import datetime,date, timedelta
+#字符串格式要与参数中时间格式要严格匹配
+source['success_dt']=pd.to_datetime(source['success_dt'],format='%Y-%m-%d %H:%M:%S') #success_dt列的字符串转为时间格式
+a=row['date']+timedelta(days=-7)#时间加减，a=row['date']的时间-7天
+```
+
+
 ## 1. 遍历
 ### 获取列信息
 ```python
@@ -167,3 +181,5 @@ tips：需要使用索引列表形式，即索引外需要用方括号，这里�
 `df.reset_index(drop=True)` #重置index
 
 `list(df)/ df.keys()/ df.columns`#获取列名
+
+`df['sum_age'] = df['age'].cumsum()`#生成sum_age列=age累加
