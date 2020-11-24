@@ -44,8 +44,13 @@ df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 # 编辑Daraframe
 ## 1. 数据准备
 ### 生成
-`df=pd.DataFrme()`
-`df = pd.DataFrame(columns = ["ebayno", "p_sku", "sale", "sku"])`
+```python
+import numpy as np
+df=pd.DataFrme()
+df = pd.DataFrame(columns = ["ebayno", "p_sku", "sale", "sku"])
+df=DataFrame([[1.4,np.nan],[7,-4],[np.nan,np.nan],[0.75,-1.3]],index=['a','b','c','d'],columns=['one','two'])
+```
+
 
 ### 格式转换
 **时间格式**
@@ -176,6 +181,17 @@ tips：需要使用索引列表形式，即索引外需要用方括号，这里�
 =sql中的`select count(distinct(列名))`
 ```python
 print(source['user_id'].drop_duplicates().count())
+```
+### 统计每行出现次数
+https://blog.csdn.net/cyx441984694/article/details/85029009
+```python
+import pandas as pd
+df=pd.DataFrame(["a","b","c","a","a",'b'],columns=["city"])
+counts=df['city'].value_counts() #统计city列每个值出现的次数
+#*******加条件限制**********
+a=counts[counts>1] #展示city值出现超过1次的城市
+b=list(df['city']).count('a') #统计a出现的次数
+c=df['city'].str.contains('a').sum() #统计包含a的值出现的次数
 ```
 
 ## 各种小代码
