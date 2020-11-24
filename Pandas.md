@@ -170,6 +170,14 @@ tips:多种条件，需要用括号括起所有条件。
 df1=df[[0,2]]#选取索引为0，2位置的列
 ```
 tips：需要使用索引列表形式，即索引外需要用方括号，这里有2个方括号。
+
+## 计数
+### 去重后对列值计数
+=sql中的`select count(distinct(列名))`
+```python
+print(source['user_id'].drop_duplicates().count())
+```
+
 ## 各种小代码
 
 `df.columns.size`#计算列数
