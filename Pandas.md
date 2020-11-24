@@ -190,4 +190,6 @@ print(source['user_id'].drop_duplicates().count())
 
 `list(df)/ df.keys()/ df.columns`#获取列名
 
+`source['update_amt'].sum()` #求和
+
 `df['sum_age'] = df['age'].cumsum()`#生成sum_age列=age累加
