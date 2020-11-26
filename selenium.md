@@ -1,4 +1,5 @@
 ## 定位
+### 基操
 driver.find_element_by_xpath('//input[@类名="kw"]')
 
 https://www.cnblogs.com/simran/p/9234783.html
@@ -26,7 +27,10 @@ https://blog.csdn.net/qq_32189701/article/details/100176577
 //div/*[2] 选择div下第二个元素
 
 //div/p[position()=2]--position()=2 指定第二个位置； 等价于上面的 //div/p[2]
+### 附加操作
+点击：click()
 
+获取字
 
 
 ## 报错
