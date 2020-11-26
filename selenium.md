@@ -35,12 +35,16 @@ https://blog.csdn.net/qq_32189701/article/details/100176577
 输入：send_keys(input_word)
 
 获取节点信息：get_attribute('属性名')。文字：'textContent'
-## 报错
+
+## 异常处理
+
+### 报错
 1. ElementNotInteractableException: Message: element not interactable
 
 原因：点击后需要时间去发现元素。
 
 解决方法：加等待时间，time.sleep(1)
 
-
+### 显式等待
+解决
 
