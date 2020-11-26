@@ -133,6 +133,10 @@ df.to_csv('result.csv',sep=';',header=None,index=None)
 * fill_value=指定值
 ### 插入行数据
 `df = df.append(dframe1.loc[dframe1.p_sku == ps], ignore_index=True)  #忽略索引,往dataframe中插入一行数据`
+```python
+for i,row in df.iterrows():
+    df1=df.append(row)  #向df1中添加row行
+```
 
 ## 1. 分组
 ```python
