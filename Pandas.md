@@ -37,6 +37,20 @@ A = df.values.tolist()
 source.to_csv('cut.csv',encoding='utf-8_sig',index=False) #source为dataframe格式
 ```
 * 存储后中文字符为乱码，使用`encoding='utf-8_sig'`。
+
+### 按行存储
+```python
+for i,row in df.iterrows():
+    row=[list(row.values)]
+    df_row=pd.DataFrame(row)
+    df_row.to_csv(out_add,encoding='utf-8_sig',index=False,mode='a',header=None)  #输出文件地址，同文件夹下 
+```
+或者用loc从原表中定位，但是因为需要遍历原表，效率会低。
+```python
+for i,row in df.iterrows():
+    a=df.loc[[i]]
+    a.to_csv('cut.csv',encoding='utf-8_sig',index=False,mode='a',header=None)
+```
 ## to_excel
 ```python
 df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
