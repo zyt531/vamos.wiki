@@ -27,7 +27,9 @@ source=pd.read_csv('cutcsv.csv', encoding = 'utf-8',nrows=4) #在读取文件时
 import pandas as pd
 import numpy as np
 df = pd.read_csv('mt.csv', encoding='utf-8')
-A = df.values.tolist()     
+A = df.values.tolist()    
+
+df.values #讲dataframe转为ndarray 
 ```
 
 
