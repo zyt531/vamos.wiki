@@ -31,6 +31,11 @@ A = df.values.tolist()
 
 df.values #讲dataframe转为ndarray 
 ```
+## series转str/float
+```python
+#df.loc[1,2]得到的是Series，无法直接为别的量赋值
+data.loc[i,'1_2']=df.loc[1,2].values #Series的值用value获取是常量
+```
 
 
 # 存储文件
