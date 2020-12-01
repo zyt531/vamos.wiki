@@ -1,4 +1,26 @@
 # 数据类型
+## 显示格式
+### type&dtype
+```python
+arr=np.array([1,2,3]) 
+print(arr) #[1 2 3]
+print(type(arr)) #<class 'numpy.ndarray'>
+print(arr.dtype) #int32
+```
+dtype显示数组元素类型，type显示数据类型。
+
+## 格式转换
+
+### item()-np格式转为普通格式
+```python
+# numpy.float64 转换 float
+type(np.float64(0).item()) # <type 'float'>
+```
+### 改变整个数组格式
+```python
+arr=np.array([1,2,3])
+float_arr=arr.astype(np.float64)
+```
 
 # 矩阵运算
 ## 矩阵乘法
