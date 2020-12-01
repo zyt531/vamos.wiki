@@ -83,8 +83,14 @@ from datetime import datetime,date, timedelta
 source['success_dt']=pd.to_datetime(source['success_dt'],format='%Y-%m-%d %H:%M:%S') #success_dt列的字符串转为时间格式
 a=row['date']+timedelta(days=-7)#时间加减，a=row['date']的时间-7天
 ```
-
-
+### 抽样
+```python
+data_train=data.sample(n=None, frac=0.8, replace=False, weights=None, random_state=None, axis=0)
+#n是要抽取的行数。
+#frac是抽取的比列。
+#replace：是否为有放回抽样
+#axis=0的时是抽取行，axis=1时是抽取列
+```
 ## 1. 遍历
 ### 获取列信息
 ```python
