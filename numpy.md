@@ -40,3 +40,14 @@ inner = X @ theta
 inner2= X @ theta.T
 inner=inner2   #@前的矩阵必须是m*n的，@后的矩阵会自动调整是否需要转置，所以theta和theta.T的结果是一样的
 ```
+
+# 小案例
+### 将ndarray按行存储在Dataframe中
+使用场景：多元回归系数输出
+```python
+theta_df=pd.DataFrame(index=[0],columns=data.columns.tolist()[1:-2]) #设置df列名
+final_theta_t=final_theta.T #转置ndarray
+for i in range(1,len(final_theta_t)):
+    theta_df.iloc[0,i-1]=final_theta_t[i].item() #循环填充df
+theta_df.to_csv('theta.csv',encoding='utf-8_sig',index=False)
+```
