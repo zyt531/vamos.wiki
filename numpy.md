@@ -18,7 +18,8 @@ dtype显示数组元素类型，type显示数据类型。
 arr[0].item() #需要切片
 type(np.float64(0).item()) # <type 'float'>
 ```
-### 改变整个数组格式
+### astype
+改变整个数组格式
 ```python
 arr=np.array([1,2,3])
 float_arr=arr.astype(np.float64)
