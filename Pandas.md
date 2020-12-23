@@ -97,8 +97,6 @@ new_data_all['memory']=new_data_all['product'].str.split('_').str[-1]
 ```
 使用pandas内置函数--.apply(function)，实现不遍历更改每行数据。
 
-
-
 ### 抽样
 ```python
 data_train=data.sample(n=None, frac=0.8, replace=False, weights=None, random_state=None, axis=0)
@@ -107,6 +105,12 @@ data_train=data.sample(n=None, frac=0.8, replace=False, weights=None, random_sta
 #replace：是否为有放回抽样
 #axis=0的时是抽取行，axis=1时是抽取列
 ```
+### 关联
+```python
+new_data_all=pd.merge(recycle_data,shopout_data,how='outer',left_on=['product_brand_name','product','month'],right_on=['product_brand_name','product','month'])
+```
+https://blog.csdn.net/brucewong0516/article/details/82707492
+
 ## 1. 遍历
 ### 获取列信息
 ```python
