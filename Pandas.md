@@ -158,6 +158,15 @@ df=df.reindex(columns=col_list,fill_value='20200316') #重定义列，并为新�
 df.to_csv('result.csv',sep=';',header=None,index=None)
 ```
 * fill_value=指定值
+
+### 更改列名
+```python
+#1、修改列名a，b为A、B。
+df.columns = ['A','B']
+#2、只修改列名a为A,inplace=Ture,修改原数据
+df.rename(columns={'a':'A'}, inplace=Ture)
+```
+
 ### 插入行数据
 `df = df.append(dframe1.loc[dframe1.p_sku == ps], ignore_index=True)  #忽略索引,往dataframe中插入一行数据`
 ```python
@@ -207,7 +216,7 @@ df1=df[[0,2]]#选取索引为0，2位置的列
 ```
 tips：需要使用索引列表形式，即索引外需要用方括号，这里有2个方括号。
 
-## 计数
+## 1. 计数
 ### 去重后对列值计数
 =sql中的`select count(distinct(列名))`
 ```python
@@ -224,6 +233,14 @@ a=counts[counts>1] #展示city值出现超过1次的城市
 b=list(df['city']).count('a') #统计a出现的次数
 c=df['city'].str.contains('a').sum() #统计包含a的值出现的次数
 ```
+## 1. 排序
+```python
+df.sort_values(['AAA_cat','BBB_cat'],ascending=[0,1],inplace=True) 
+#inplace:替换原始数据, ascending: 布尔型，默认为True,即升序
+```
+https://blog.csdn.net/u011412768/article/details/107251808
+
+
 
 ## 各种小代码
 
