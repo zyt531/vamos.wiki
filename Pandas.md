@@ -95,7 +95,7 @@ new_data_all['product']=new_data_all['product'].apply(merge_list)
 new_data_all['memory']=new_data_all['product'].str.split('_').str[-1]
 
 ```
-
+使用pandas内置函数--.apply(function)，实现不遍历更改每行数据。
 
 
 
