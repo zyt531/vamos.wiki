@@ -40,6 +40,25 @@ inner = X @ theta
 inner2= X @ theta.T
 inner=inner2   #@前的矩阵必须是m*n的，@后的矩阵会自动调整是否需要转置，所以theta和theta.T的结果是一样的
 ```
+# 随机生成模块numpy.random
+https://www.cnblogs.com/oddcat/articles/9633771.html
+## 简单随机数
+```python
+np.random.rand(2,3) #产生2行三列均匀分布随机数组
+np.random.randn(3,3) #三行三列正态分布随机数据
+np.random.randint(1,100,[5,5]) #(1,100）以内的5行5列随机整数
+np.random.random(10) #(0,1）以内10个随机浮点数
+```
+## 随机排列
+
+
+## 指定分布
+```python
+#均匀分布
+np.random.uniform(0.5,1.5,(2,10)) #范围0.5-1.5,尺寸2*10
+```
+## 生成器
+
 
 # 小案例
 ### 将ndarray按行存储在Dataframe中
