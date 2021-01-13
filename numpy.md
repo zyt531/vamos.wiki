@@ -27,6 +27,16 @@ print(float_arr.dtype) #float64
 ```
 
 # 矩阵运算
+## 数组堆叠
+https://blog.csdn.net/csdn15698845876/article/details/73380803
+### 水平堆叠hstack
+```python
+np.hastack((a,b))
+
+cluster1=np.random.uniform(0.5,1.5,(2,10)) #范围0.5-1.5,尺寸2*10--第一类
+cluster2=np.random.uniform(3.5,4.5,(2,10)) #第二类
+X=np.hstack((cluster1,cluster2)).T #水平堆叠数组
+```
 ## 矩阵乘法
 ### @
 ```python
@@ -40,6 +50,8 @@ inner = X @ theta
 inner2= X @ theta.T
 inner=inner2   #@前的矩阵必须是m*n的，@后的矩阵会自动调整是否需要转置，所以theta和theta.T的结果是一样的
 ```
+
+
 # 随机生成模块numpy.random
 https://www.cnblogs.com/oddcat/articles/9633771.html
 ## 简单随机数
