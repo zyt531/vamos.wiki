@@ -25,6 +25,17 @@ arr=np.array([1,2,3])
 float_arr=arr.astype(np.float64)
 print(float_arr.dtype) #float64
 ```
+## 数据显示
+### 根据位置筛选部分数组元素
+```python
+a=[True,False,True]
+b=[[30,31],[20,21],[10,11]]
+a=np.array(a)
+b=np.array(b)
+print(b[[0,1,0],0]) #output:[30 20 30],输出数组第0，1，0个元素的第0个子元素作为array
+print(b[a,0]) #output:[30 10],输出数组第0，2个元素的第0个子元素作为array
+```
+可以用来画聚类的二维图
 
 # 矩阵运算
 ## 数组堆叠
