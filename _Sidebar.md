@@ -21,7 +21,8 @@ python
   * [画图-Matplotlib](https://github.com/zyt531/vamos/wiki/%E7%94%BB%E5%9B%BE-Matplotlib)
   * [各类接口](https://github.com/zyt531/vamos/wiki/%E5%90%84%E7%B1%BB%E6%8E%A5%E5%8F%A3)
   * [压缩文件](https://github.com/zyt531/vamos/wiki/Zipfile)
-
+* 机器学习
+  * [k-means](https://github.com/zyt531/vamos/wiki/K-means)
 Linux
 * [linux工作使用](https://github.com/zyt531/vamos/wiki/linux%E5%B7%A5%E4%BD%9C%E4%BD%BF%E7%94%A8)
 
