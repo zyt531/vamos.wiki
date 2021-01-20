@@ -25,6 +25,16 @@ arr=np.array([1,2,3])
 float_arr=arr.astype(np.float64)
 print(float_arr.dtype) #float64
 ```
+
+### 数组和DataFrame互换
+```python
+np.array(df) #datafame转换成array
+df.values #datafame转换成array
+pd.dataframe(array) #array转换成dataframe
+```
+
+
+
 ## 数据显示
 ### 根据位置筛选部分数组元素
 ```python
