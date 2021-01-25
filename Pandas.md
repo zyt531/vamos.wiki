@@ -227,7 +227,8 @@ df = df.drop_duplicates(
 https://www.jb51.net/article/164863.htm
 ```python
 # 多种条件的选取 用 &
-df.loc[(df['column'] == some_value) & df['other_column'].isin(some_values)]
+df.loc[(df['column'] == some_value) & df['other_column'].isin(some_values)] #isin(),包含在在列表a里面
+df.loc[~df['other_column'].isin(some_values)] #不包含在列表a里面
 ```
 tips:多种条件，需要用括号括起所有条件。
 ### 根据列索引选取指定列
