@@ -289,3 +289,5 @@ https://blog.csdn.net/u011412768/article/details/107251808
 `source['update_amt'].sum()` #求和
 
 `df['sum_age'] = df['age'].cumsum()`#生成sum_age列=age累加
+
+`a = df[(df.BoolCol==3)&(df.attr==22)].index.tolist()` #获取块的index列表
