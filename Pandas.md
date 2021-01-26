@@ -20,7 +20,7 @@ source=pd.read_csv('cutcsv.csv', encoding = 'utf-8',nrows=4) #在读取文件时
 ```
 使用参数nrows限制读取行数，如上读取列名+4行数据。
 
-## 文件格式转换
+## 格式转换
 **二维列表转list**
 
 ```python
@@ -31,12 +31,23 @@ A = df.values.tolist()
 
 df.values #讲dataframe转为ndarray 
 ```
-## series转str/float
+### series转str/float
 ```python
 #df.loc[1,2]得到的是Series，无法直接为别的量赋值
 data.loc[i,'1_2']=df.loc[1,2].values #Series的值用value获取是常量
 ```
+### series转Dataframe
+```python
+#groupby之后无论是计数还是求平均得到的结果都是Series格式，用以下方法转变成df输出
+group=result_df_x.groupby('center_index').size().reset_index(name='order_amt') #为新列赋值，并写上列名
+group_score=comments.groupby([comments['index']])['score'].mean().reset_index(level=None, drop=False, name=None, inplace=False) #列名=score
+```
+reset_index(level=None, drop=False, name=None, inplace=False) 重置索引
+> level：删除给定级别的索引，默认删除所有
 
+> drop=True不保留原来的index
+
+> name：新列赋名。inplace是否修改源数据
 
 # 存储文件
 ## to_csv
