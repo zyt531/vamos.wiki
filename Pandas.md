@@ -159,6 +159,9 @@ loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的�
 ### 删列
 ```python
 DataFrame.drop(labels=None,axis=0, index=None, columns=None, inplace=False)
+
+df.drop(['B','C'],axis=1,inplace=True) #按标签来删除列
+df.drop([0,1],inplace=True) #按序号来删除行
 ```
 参数说明：
 
