@@ -209,8 +209,15 @@ df.rename(columns={'a':'A'}, inplace=Ture)
 ### 插入行数据
 `df = df.append(dframe1.loc[dframe1.p_sku == ps], ignore_index=True)  #忽略索引,往dataframe中插入一行数据`
 ```python
+1.将另一数据表元素添加到新表
 for i,row in df.iterrows():
     df1=df.append(row)  #向df1中添加row行
+2.新建表，并把数据存在list中，转为Series，加入df
+out_month_df=pd.DataFrame()
+month_list=[name,month_time,month_cost,month_x1]
+month_df=pd.Series(month_list)
+out_month_df=out_month_df.append(month_df,ignore_index=True)
+
 ```
 
 ## 1. 分组
