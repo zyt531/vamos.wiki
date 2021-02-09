@@ -93,6 +93,11 @@ from datetime import datetime,date, timedelta
 #字符串格式要与参数中时间格式要严格匹配
 source['success_dt']=pd.to_datetime(source['success_dt'],format='%Y-%m-%d %H:%M:%S') #success_dt列的字符串转为时间格式
 a=row['date']+timedelta(days=-7)#时间加减，a=row['date']的时间-7天
+
+#按月分组，提取年，月
+line.groupby([line['开票日期'].dt.year.rename('year'),line['开票日期'].dt.month.rename('month')])
+df['time'].year    #返回年份
+
 ```
 ### 整列处理
 **根据指定符号分列并截取部分**
