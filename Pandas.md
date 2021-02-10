@@ -241,6 +241,11 @@ for i,j in group:
 
 对于单个数值的提取，第一种更加方便。对于dataframe形式的提取，第二种更加方便。
 
+```python
+#分组后统计行数并返回dataframe
+df.groupby(['col1', 'col2']).size().reset_index(name='counts')
+```
+
 ## 1. 去重
 ```python
 df = df.drop_duplicates(
