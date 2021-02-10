@@ -285,6 +285,17 @@ a=counts[counts>1] #展示city值出现超过1次的城市
 b=list(df['city']).count('a') #统计a出现的次数
 c=df['city'].str.contains('a').sum() #统计包含a的值出现的次数
 ```
+### 分组后计数
+```python
+#统计分组后出现行数
+groupby(["Name", "City"])[Val].size().reset_index(name=Size)
+#统计分组后每组非(NaN)空数值数
+df.groupby(["Name", "City"], as_index=False).count()
+```
+如果Name，City后的Val列值包括空值，count只统计非空Val值数量，size统计组内所有行数，包括空值
+
+https://blog.csdn.net/missingdi/article/details/106982381
+
 ## 1. 排序
 ```python
 df.sort_values(['AAA_cat','BBB_cat'],ascending=[0,1],inplace=True) 
