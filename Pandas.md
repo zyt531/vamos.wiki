@@ -100,18 +100,38 @@ df['time'].year    #返回年份
 
 ```
 ### 整列处理
-**根据指定符号分列并截取部分**
+**apply(function)实现整列处理**
 ```python
-#选取split后列表多部分并用空格连接
-def merge_list(name):
+#根据1列数据生成新列
+def merge_list(name):#根据指定符号分列并截取部分--选取split后列表多部分并用空格连接
     return ' '.join(name.split('_')[:-1])
 new_data_all['product']=new_data_all['product'].apply(merge_list)
+new_data_all['memory']=new_data_all['product'].str.split('_').str[-1] #选取split后的一部分
 
-#选取split后的一部分
-new_data_all['memory']=new_data_all['product'].str.split('_').str[-1]
+#根据多列数据生成新列
+    def y1x1p(line):
+        if line['进项年均业务量 x1']>=0:
+            y1x1=2-math.exp(-3*abs(line['进项年均变化率x1~']))
+        else:
+            y1x1=math.exp(-3*abs(line['进项年均变化率x1~']))
+        return y1x1
+    basic_df_star123['y1x1p']=basic_df_star123.apply(y1x1p,axis=1) #axis=1指定了按行处理，不然按列，输入是Series
 
 ```
 使用pandas内置函数--.apply(function)，实现不遍历更改每行数据。
+
+**去重**
+```python
+df = df.drop_duplicates(
+　　subset=['YJML','EJML'], # 去重列，按这些列进行去重
+　　keep='first' # 保存第一条重复数据)
+```
+
+**NaN值替换**
+```python
+df = df.fillna(value_to_replace_null)
+```
+
 
 ### 抽样
 ```python
@@ -246,12 +266,7 @@ for i,j in group:
 df.groupby(['col1', 'col2']).size().reset_index(name='counts')
 ```
 
-## 1. 去重
-```python
-df = df.drop_duplicates(
-　　subset=['YJML','EJML'], # 去重列，按这些列进行去重
-　　keep='first' # 保存第一条重复数据)
-```
+
 
 ## 1. 筛选
 ### 根据列值条件选取行
