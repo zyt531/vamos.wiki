@@ -46,6 +46,12 @@ address根据指定行号和列号获得工作表中的某个单元格的地址�
 
 含义：match(100,B2:B5,0) 返回B2:B5范围内值为100的单元格所在位置的序列值(B4位置为100,返回3)。match(true,B2:B5>0,)返回B2:B5中第一个大于0的位置。
 
+**index**
+> 公式=index(范围,行序列r,列序列c)
+
+含义：返回指定范围内(B2:B5)，第r行第c列的值。
+
+INDEX(I:J,MATCH(MAX(I:I),I:I,0),2)或者indirect("J"& MATCH(MAX(I:I),I:I,0)) 都返回了单元格Jn, n=I列最大值所在的行。
 
 **合并单元格成字符串**
 > ="Values("&A2&",'"&B2&"','"&LOWER(C2)&"','"&TEXT(D2,"yyyy-mm-dd")&"',"&E2&",'" & TEXT(F2,"yyyy-mm-dd")&"'),"
