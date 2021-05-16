@@ -341,6 +341,8 @@ select date_trunc('month',now()) + interval '15 d 9 h 30 min';	--每月15号9点
 select extract('year' from age(current_date , '2018-6-1')) *12 + extract('month' from age(current_date , '2018-6-1'))-- 获取2个日期相差月份数
 ```
 
+
+
 ## 格式转换
 ### 保留小数位数
 ```sql
@@ -354,6 +356,22 @@ select to_char(123,'00')--##，转换值>待转换格式的长度，且用0/9表
 select to_char(123,'9999')--000123，转换值<待转换格式的长度，且用9表示，正常输出
 select to_char((current_date - interval '1 day'),'yyyy-mm-dd')--输出昨天的年月日
 ```
+### 时间函数返回格式区别
+```sql
+create table c2b.zyt_date as
+select
+'${yyyy-MM-dd}' as date1,
+'${yyyy-MM-01}' as date2,
+current_date as current_date,
+'${yyyy-MM-01,1,month}' as date3,
+date('${yyyy-MM-01}')-interval'1 month' as date4,
+date('${yyyy-MM-dd}')+1 as date5,
+date_trunc('month',date('${yyyy-MM-dd}'))+interval'1 day' as date6,
+'${yyyy-MM-dd}'+1 as tomorrow
+
+```
+
+
 
 ## 空值处理
 ### coalesce
