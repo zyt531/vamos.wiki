@@ -357,17 +357,18 @@ select to_char(123,'9999')--000123，转换值<待转换格式的长度，且用
 select to_char((current_date - interval '1 day'),'yyyy-mm-dd')--输出昨天的年月日
 ```
 ### 时间函数返回格式区别
+date格式可以+1或者+interval'1 day'
 ```sql
-create table c2b.zyt_date as
 select
-'${yyyy-MM-dd}' as date1,
+'${yyyy-MM-dd}' as date1,  --格式字符串
 '${yyyy-MM-01}' as date2,
-current_date as current_date,
+current_date as current_date, --格式date
 '${yyyy-MM-01,1,month}' as date3,
 date('${yyyy-MM-01}')-interval'1 month' as date4,
 date('${yyyy-MM-dd}')+1 as date5,
-date_trunc('month',date('${yyyy-MM-dd}'))+interval'1 day' as date6,
-'${yyyy-MM-dd}'+1 as tomorrow
+date_trunc('month',date('${yyyy-MM-dd}'))+interval'1 day' as date6, --date_trunc格式timestamp
+current_date+1 as date7
+
 
 ```
 
