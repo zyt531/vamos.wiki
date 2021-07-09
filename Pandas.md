@@ -116,7 +116,12 @@ new_data_all['memory']=new_data_all['product'].str.split('_').str[-1] #选取spl
             y1x1=math.exp(-3*abs(line['进项年均变化率x1~']))
         return y1x1
     basic_df_star123['y1x1p']=basic_df_star123.apply(y1x1p,axis=1) #axis=1指定了按行处理，不然按列，输入是Series
-
+#传入多个参数并生成新列
+def month_dif(sign_day,day,a): #计算13-日期与当前日期差
+    #print(a)
+    month_dif=13-12*(pd.to_datetime(day).year-sign_day.year)+(pd.to_datetime(day).month-sign_day.month) #计算月份差
+    return month_dif
+sign_df['month_dif']=sign_df['reg_month'].apply(month_dif,args=(current_date,'a')) #月份差权重 #传入一个元组作为参数，a为占位参数无实际作用。
 ```
 使用pandas内置函数--.apply(function)，实现不遍历更改每行数据。
 
