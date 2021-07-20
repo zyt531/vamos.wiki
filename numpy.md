@@ -83,7 +83,18 @@ inner = X @ theta
 inner2= X @ theta.T
 inner=inner2   #@前的矩阵必须是m*n的，@后的矩阵会自动调整是否需要转置，所以theta和theta.T的结果是一样的
 ```
-
+## 统计计算
+```python
+def func(x, a, b):
+        return a*np.log(x)+b
+y=sign_df['fin_user'].values
+pre_y = func(x, *popt)
+abs_error = pre_y-y #误差
+SE = np.square(abs_error) # squared 平方
+    MSE = np.mean(SE) # mean 平均值
+    RMSE = np.sqrt(MSE) # sqrt 开方
+    Rsquared = 1.0 - (np.var(abs_error) / np.var(y)) #R方 var：方差
+```
 
 # 随机生成模块numpy.random
 https://www.cnblogs.com/oddcat/articles/9633771.html
