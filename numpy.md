@@ -25,6 +25,12 @@ arr=np.array([1,2,3])
 float_arr=arr.astype(np.float64)
 print(float_arr.dtype) #float64
 ```
+### ndarray转list
+```python
+a=[1 2 3]
+b=a.tolist()
+#b=[1,2,3]
+```
 
 ### 数组和DataFrame互换
 ```python
@@ -83,18 +89,7 @@ inner = X @ theta
 inner2= X @ theta.T
 inner=inner2   #@前的矩阵必须是m*n的，@后的矩阵会自动调整是否需要转置，所以theta和theta.T的结果是一样的
 ```
-## 统计计算
-```python
-def func(x, a, b):
-        return a*np.log(x)+b
-y=sign_df['fin_user'].values
-pre_y = func(x, *popt)
-abs_error = pre_y-y #误差
-SE = np.square(abs_error) # squared 平方
-    MSE = np.mean(SE) # mean 平均值
-    RMSE = np.sqrt(MSE) # sqrt 开方
-    Rsquared = 1.0 - (np.var(abs_error) / np.var(y)) #R方 var：方差
-```
+
 
 # 随机生成模块numpy.random
 https://www.cnblogs.com/oddcat/articles/9633771.html
