@@ -209,8 +209,15 @@ df.drop([0,1],inplace=True) #按序号来删除行
 https://blog.csdn.net/weixin_44266650/article/details/88416718
 * inplace需要设置为True，才在原有df的基础上删除。否则，要用`df_new=df_old.drop()`
 
-### 新增列
-`df['列名']=None`
+### 新增单列/批量添加新列
+```python
+#添加列
+df['列名']=None
+#批量新增列
+col_list=['{}_{}'.format(a,'idelcost') for a in list(result_dic.keys())]+['{}_{}'.format(a,'idelprofit') for a in list(result_dic.keys())]#根据字典中key生成列名list
+df2=pd.DataFrame(columns=col_list)
+df_all=pd.concat([df1,df2],axis=1)
+```
 
 ### 固定位置增列
 基础命令：`df.reindex(columns=list('ABCDE'), fill_value=0)`
