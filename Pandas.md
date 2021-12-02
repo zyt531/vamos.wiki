@@ -1,28 +1,24 @@
-# 读取文件
-## 读取CSV文件
+# 1.读取文件
+## 1.1读取CSV文件
 ### [read_csv](https://blog.csdn.net/Asher117/article/details/84980456)
 ```python
-source=pd.read_csv('cutcsv.csv', encoding = 'utf-8'，mode='a',usecols=[0,1,2])
+source=pd.read_csv('cutcsv.csv', encoding = 'utf-8'，mode='a',usecols=[0,1,2],nrows=4)
 ```
 * 出现`UnicodeDecodeError: `报错，需要添加`encoding = 'gb18030'`
 * [参数](https://blog.csdn.net/u010801439/article/details/80033341)：sep=';' 设定分隔符；header=None 不读取列名。
 * mode 默认为w，a为追加模式。
 * usecols=读取指定列
+* nrows  在读取文件时，限制读取的行数
 
-## 读取excel文件
+## 1.2读取excel文件
 `pd.read_excel(io, sheet_name=0,header=0,skiprows=None,index_col=None,names=None,
                 arse_cols=None,date_parser=None,na_values=None,thousands=None, 
                 convert_float=True,has_index_names=None,converters=None,dtype=None,
                 true_values=None,false_values=None,engine=None,squeeze=False,**kwds)`
 https://blog.csdn.net/brucewong0516/article/details/79096633
 
-**裁剪csv文件**
-```python
-source=pd.read_csv('cutcsv.csv', encoding = 'utf-8',nrows=4) #在读取文件时，限制读取的行数
-```
-使用参数nrows限制读取行数，如上读取列名+4行数据。
 
-## 格式转换
+## 1.3 格式转换
 **二维列表转list**
 
 ```python
@@ -51,8 +47,8 @@ reset_index(level=None, drop=False, name=None, inplace=False) 重置索引
 
 > name：新列赋名。inplace是否修改源数据
 
-# 存储文件
-## to_csv
+# 2. 存储文件
+## 2.1 to_csv
 ```python
 source.to_csv('cut.csv',encoding='utf-8_sig',index=False) #source为dataframe格式
 ```
@@ -71,13 +67,13 @@ for i,row in df.iterrows():
     a=df.loc[[i]]
     a.to_csv('cut.csv',encoding='utf-8_sig',index=False,mode='a',header=None)
 ```
-## to_excel
+## 2.2 to_excel
 ```python
 df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 ```
-# 编辑Daraframe
-## 1. 数据准备
-### 生成
+# 3. 编辑Daraframe
+## 3.1  数据准备
+### 3.1.1 生成
 ```python
 import numpy as np
 df=pd.DataFrme()
@@ -87,7 +83,7 @@ df=DataFrame([[1.4,np.nan],[7,-4],[np.nan,np.nan],[0.75,-1.3]],index=['a','b','c
 ```
 
 
-### 格式转换
+### 3.1.2 格式转换
 **时间格式**
 ```python
 import datetime
@@ -104,7 +100,7 @@ line.groupby([line['开票日期'].dt.year.rename('year'),line['开票日期'].d
 df['time'].year    #返回年份
 
 ```
-### 整列处理
+### 3.1.3 整列处理
 **apply(function)实现整列处理**
 ```python
 #根据1列数据生成新列
@@ -130,7 +126,7 @@ sign_df['month_dif']=sign_df['reg_month'].apply(month_dif,args=(current_date,'a'
 ```
 使用pandas内置函数--.apply(function)，实现不遍历更改每行数据。
 
-### 空值处理
+### 3.1.4 空值处理
 **删除含空值行**
 https://blog.csdn.net/dss_dssssd/article/details/82814673
 ```python
@@ -161,7 +157,7 @@ df = df.drop_duplicates(
 
 
 
-### 抽样
+### 3.1.5 抽样
 ```python
 data_train=data.sample(n=None, frac=0.8, replace=False, weights=None, random_state=None, axis=0)
 #n是要抽取的行数。
@@ -169,21 +165,21 @@ data_train=data.sample(n=None, frac=0.8, replace=False, weights=None, random_sta
 #replace：是否为有放回抽样
 #axis=0的时是抽取行，axis=1时是抽取列
 ```
-### 关联
+### 3.1.6 关联
 ```python
 new_data_all=pd.merge(recycle_data,shopout_data,how='outer',left_on=['product_brand_name','product','month'],right_on=['product_brand_name','product','month'])
 ```
 https://blog.csdn.net/brucewong0516/article/details/82707492
 
-## 1. 遍历
-### 获取列信息
+## 3.2 遍历
+### 3.2.1 获取列信息
 ```python
 for i,row in df.iterrows(): #遍历行(元组)
     try:
         a=row['attrs']      #获取该行对应列信息
         count=row['total_count']
 ```
-### 空值判断
+### 3.2.2 空值判断
 对于dataframe数据，如果判断空值，需要用numpy.isnan()
 ```python
 import numpy as np
@@ -193,7 +189,7 @@ for i,row in df.iterrows(): #遍历行(元组)
 ```
 
 
-### 赋值-loc&iloc
+### 3.2.3 赋值-loc&iloc
 df.loc[行号，列名]-可以为list
 ```python
 a=df.iloc[[行索引]] #a=第i行数据，可以用追加形式存储进csv，来确保程序报错，也能将所有信息保存。
@@ -208,8 +204,9 @@ loc通过索引标签读取数据；iloc通过行号读取数据；
 loc是根据dataframe的具体标签选取列，而iloc是根据标签所在的位置，从0开始计数。
 
 * 通过loc赋值的时候，当被赋值的变量格式为dataframe和series的时候，需要`df.reset_index(drop=True)`重置索引标签，否则标签为[0,2,4]的数据会被赋值到表中[0,2,4]行，而不是连续的被放到[0,1,2]行。
-## 1. 列&行
-### 删列
+
+## 3.3 列&行处理
+### 3.3.1 删列
 ```python
 DataFrame.drop(labels=None,axis=0, index=None, columns=None, inplace=False)
 
@@ -230,7 +227,8 @@ df.drop([0,1],inplace=True) #按序号来删除行
 https://blog.csdn.net/weixin_44266650/article/details/88416718
 * inplace需要设置为True，才在原有df的基础上删除。否则，要用`df_new=df_old.drop()`
 
-### 新增单列/批量添加新列
+### 3.3.2 增列
+**新增单列/批量添加新列**
 ```python
 #添加列
 df['列名']=None
@@ -240,7 +238,7 @@ df2=pd.DataFrame(columns=col_list)
 df_all=pd.concat([df1,df2],axis=1)
 ```
 
-### 固定位置增列
+**固定位置增列**
 基础命令：`df.reindex(columns=list('ABCDE'), fill_value=0)`
 
 对于没有header的列表，可以为他新增列名（列名=索引），在列名中指定位置增加新列名，并重定义列表中的列，并赋值。
@@ -253,7 +251,7 @@ df.to_csv('result.csv',sep=';',header=None,index=None)
 ```
 * fill_value=指定值
 
-### 更改列名
+### 3.3.3更改列名
 ```python
 #1、修改列名a，b为A、B。
 df.columns = ['A','B']
@@ -261,7 +259,7 @@ df.columns = ['A','B']
 df.rename(columns={'a':'A'}, inplace=Ture)
 ```
 
-### 插入行数据
+### 3.3.4 插入行数据
 `df = df.append(dframe1.loc[dframe1.p_sku == ps], ignore_index=True)  #忽略索引,往dataframe中插入一行数据`
 ```python
 1.将另一数据表元素添加到新表
@@ -275,7 +273,7 @@ out_month_df=out_month_df.append(month_df,ignore_index=True)
 
 ```
 
-## 1. 分组
+## 3.4 分组
 ```python
 grouped = df['gmt_create'].groupby([df['task_id'],df['dt']]) #按task_id,dt分组
 for i,j in grouped:
@@ -303,7 +301,7 @@ df.groupby(['col1', 'col2']).size().reset_index(name='counts')
 
 
 
-## 1. 筛选
+## 3.5 筛选
 ### 根据列值条件选取行
 https://www.jb51.net/article/164863.htm
 ```python
@@ -318,7 +316,7 @@ df1=df[[0,2]]#选取索引为0，2位置的列
 ```
 tips：需要使用索引列表形式，即索引外需要用方括号，这里有2个方括号。
 
-## 1. 计数
+## 3.6 计数
 ### 去重后对列值计数
 =sql中的`select count(distinct(列名))`
 ```python
