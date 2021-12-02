@@ -2,11 +2,13 @@
 ## 读取CSV文件
 ### [read_csv](https://blog.csdn.net/Asher117/article/details/84980456)
 ```python
-source=pd.read_csv('cutcsv.csv', encoding = 'utf-8'，mode='a')
+source=pd.read_csv('cutcsv.csv', encoding = 'utf-8'，mode='a',usecols=[0,1,2])
 ```
 * 出现`UnicodeDecodeError: `报错，需要添加`encoding = 'gb18030'`
 * [参数](https://blog.csdn.net/u010801439/article/details/80033341)：sep=';' 设定分隔符；header=None 不读取列名。
 * mode 默认为w，a为追加模式。
+* usecols=读取指定列
+
 ## 读取excel文件
 `pd.read_excel(io, sheet_name=0,header=0,skiprows=None,index_col=None,names=None,
                 arse_cols=None,date_parser=None,na_values=None,thousands=None, 
