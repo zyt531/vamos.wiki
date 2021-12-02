@@ -82,6 +82,7 @@ df.to_excel('sx.xls',encoding='utf-8_sig',index=False)
 import numpy as np
 df=pd.DataFrme()
 df = pd.DataFrame(columns = ["ebayno", "p_sku", "sale", "sku"])
+new_df=pd.DataFrame(columns=df.columns) #生成和df列相同的新df
 df=DataFrame([[1.4,np.nan],[7,-4],[np.nan,np.nan],[0.75,-1.3]],index=['a','b','c','d'],columns=['one','two'])
 ```
 
@@ -129,6 +130,27 @@ sign_df['month_dif']=sign_df['reg_month'].apply(month_dif,args=(current_date,'a'
 ```
 使用pandas内置函数--.apply(function)，实现不遍历更改每行数据。
 
+### 空值处理
+**删除含空值行**
+https://blog.csdn.net/dss_dssssd/article/details/82814673
+```python
+df=df.dropna(axis=0,subset=['Video ID / Hashtag'])
+axis:
+    axis=0: 删除包含缺失值的行
+    axis=1: 删除包含缺失值的列
+how: 与axis配合使用
+    how=‘any’ :只要有缺失值出现，就删除该行货列
+    how=‘all’: 所有的值都缺失，才删除行或列
+thresh： axis中至少有thresh个非缺失值，否则删除
+    比如 axis=0，thresh=10：标识如果该行中非缺失值的数量小于10，将删除改行
+subset: list在哪些列中查看是否有缺失值
+inplace: 是否在原数据上操作。如果为真，返回None否则返回新的copy，去掉了缺失值
+```
+**NaN值替换**
+```python
+df = df.fillna(value_to_replace_null)
+```
+
 **去重**
 ```python
 df = df.drop_duplicates(
@@ -136,10 +158,7 @@ df = df.drop_duplicates(
 　　keep='first' # 保存第一条重复数据)
 ```
 
-**NaN值替换**
-```python
-df = df.fillna(value_to_replace_null)
-```
+
 
 
 ### 抽样
